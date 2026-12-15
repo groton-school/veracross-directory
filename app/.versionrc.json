@@ -1,0 +1,5 @@
+{
+  "path": ".",
+  "tag-prefix": "app/",
+  "releaseCommitMessageFormat": "chore: app@{{currentTag}}"
+}

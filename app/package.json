@@ -1,0 +1,45 @@
+{
+  "name": "app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "eslint",
+    "prepack": "run-s build",
+    "release": "commit-and-tag-version --noBumpWhenEmptyChanges",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@battis/lazy-firestore": "^1.4.0",
+    "@delegated-token/veracross": "catalog:prod",
+    "@google-cloud/firestore": "^9.4.1",
+    "@groton/authjs-default-signin": "^1.0.0",
+    "@groton/authjs-firestore-adapter": "^1.1.4",
+    "@groton/authjs-veracross-provider": "^1.0.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "next": "catalog:prod",
+    "next-auth": "catalog:prod",
+    "react": "19.3.0",
+    "react-bootstrap": "^2.10.10",
+    "react-bootstrap-icons": "^1.11.6",
+    "react-dom": "19.3.0",
+    "use-debounce": "^10.1.1"
+  },
+  "devDependencies": {
+    "@battis/eslint": "catalog:dev",
+    "@battis/typescript-tricks": "^0.8.12",
+    "@battis/workspace": "catalog:dev",
+    "@types/bootstrap": "^5.2.11",
+    "@types/node": "catalog:dev",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.4.6",
+    "sass": "^1.109.0",
+    "typescript": "catalog:dev"
+  }
+}

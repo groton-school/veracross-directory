@@ -1,0 +1,5 @@
+{
+  "path": ".",
+  "tag-prefix": "services/tokens/",
+  "releaseCommitMessageFormat": "chore: services/tokens@{{currentTag}}"
+}
