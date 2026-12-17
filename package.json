@@ -24,17 +24,17 @@
     "release": "turbo --concurrency 1 release"
   },
   "dependencies": {
-    "turbo": "^2.11.14"
+    "turbo": "^2.11.16"
   },
   "devDependencies": {
-    "@battis/commit": "^0.0.11",
+    "@battis/commit": "^0.0.12",
     "@battis/eslint": "^3.0.10",
     "@battis/monorepo": "^1.1.1",
     "@battis/prettier": "^2.0.13",
-    "@groton/terraform": "^2.0.2",
+    "@groton/terraform": "^2.1.2",
     "@groton/veracross-cli": "^0.2.2",
     "del-cli": "catalog:dev",
     "npm-run-all": "catalog:dev"
   },
-  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }
