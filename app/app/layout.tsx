@@ -1,17 +1,21 @@
-import { Bootstrap } from '@/Components/Utility/Bootstrap';
+import { auth } from '@/auth';
+import { impersonationSessionProvider } from '@delegated-token/authjs-veracross-impersonation/consumer/impersonationSessionProvider';
+import { Bootstrap } from '@groton/nextjs-bootstrap';
+import { PortalPage } from '@groton/nextjs-veracross-portal';
 import type { Metadata } from 'next';
-import { Container } from 'react-bootstrap';
 
 export const metadata: Metadata = {
   title: 'Directory',
   description: 'School directories'
 };
 
+impersonationSessionProvider(auth);
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en">
       <body>
-        <Container>{children}</Container>
+        <PortalPage>{children}</PortalPage>
         <Bootstrap />
       </body>
     </html>

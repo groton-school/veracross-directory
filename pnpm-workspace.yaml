@@ -14,6 +14,7 @@ allowBuilds:
   unrs-resolver: false
 catalogs:
   prod:
+    '@delegated-token/authjs-veracross-impersonation': ^1.0.1
     '@delegated-token/veracross': ^1.1.4
     '@groton/veracross-api': ^0.0.16
     next-auth: ^5.0.0-beta.32

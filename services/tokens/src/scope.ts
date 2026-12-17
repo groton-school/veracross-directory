@@ -1,4 +1,4 @@
-import * as Veracross from '@groton/veracross-api';
+import { Veracross } from '@delegated-token/veracross';
 
 export const scope = [
   Veracross.Data.Academics.StudentAlerts.READ_SCOPE,
@@ -16,4 +16,4 @@ export const scope = [
   Veracross.Data.PersonPhotos.LIST_SCOPE,
   Veracross.Data.Relationships.LIST_SCOPE,
   Veracross.Data.Athletics.Rosters.LIST_SCOPE
-].join(' ');
+];

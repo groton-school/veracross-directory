@@ -13,8 +13,8 @@
     "start": "node ./dist/index.js"
   },
   "dependencies": {
-    "@delegated-token/veracross": "catalog:prod",
-    "@groton/veracross-api": "catalog:prod"
+    "@delegated-token/authjs-veracross-impersonation": "catalog:prod",
+    "@delegated-token/veracross": "catalog:prod"
   },
   "devDependencies": {
     "@battis/workspace": "catalog:dev",
