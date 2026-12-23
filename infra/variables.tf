@@ -14,7 +14,7 @@ variable "region" {
 
 variable "database_id" {
   type    = string
-  default = "(default)"
+  default = "app-db"
 }
 
 variable "school_route" {

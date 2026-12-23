@@ -143,14 +143,14 @@ module "app" {
     "AUTH_ENCRYPT_SALT"     = "To encrypt access and refresh tokens"
   }
   env_vars = {
-    "DATABASE_ID"          = module.database.database_id
-    "VC_SVC_CONSUMER_URL"  = local.service_uris.app
-    "VC_SVC_PROVIDER_URL"  = module.tokens.uri
-    "VC_SVC_ROUTE"         = "groton"
-    "AUTH_TRUST_HOST"      = "true"
-    "AUTH_URL"             = local.service_uris.app
-    "AUTH_VERACROSS_ROUTE" = "groton"
-    "DEBUG"                = var.debug
+    "FIRESTORE_DATABASE_ID" = module.database.database_id
+    "VC_SVC_CONSUMER_URL"   = local.service_uris.app
+    "VC_SVC_PROVIDER_URL"   = module.tokens.uri
+    "VC_SVC_ROUTE"          = "groton"
+    "AUTH_TRUST_HOST"       = "true"
+    "AUTH_URL"              = local.service_uris.app
+    "AUTH_VERACROSS_ROUTE"  = "groton"
+    "DEBUG"                 = var.debug
   }
   public       = true
   enabled_apis = module.apis.enabled_apis
