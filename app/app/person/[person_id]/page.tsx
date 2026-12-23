@@ -1,25 +1,18 @@
-import { Profile } from '@/Components/Profile';
+import Person from '@/Person/Loader';
 import { Impersonate } from '@delegated-token/authjs-veracross-impersonation/consumer/Impersonate';
-import { Suspense } from 'react';
-import { Spinner } from 'react-bootstrap';
 
 export const instant = false;
 
-type Props = PageProps<'/person/[person_id]'>;
-
-export default function Page(props: Props) {
+export default async function Page({
+  params
+}: PageProps<'/person/[person_id]'>) {
+  const { person_id } = await params;
+  const id = parseInt(person_id);
   return (
     <Impersonate
       roles={['current_families', 'current_program_families', 'faculty']}
     >
-      <Suspense fallback={<Spinner />}>
-        <LoadPerson {...props} />
-      </Suspense>
+      <Person id={id} />
     </Impersonate>
   );
-}
-
-async function LoadPerson({ params }: Props) {
-  const { person_id } = await params;
-  return <Profile id={parseInt(person_id)} />;
 }

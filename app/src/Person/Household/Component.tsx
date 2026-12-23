@@ -1,0 +1,63 @@
+import { Address, Props as AddressProps } from '@/Format/Address';
+import { Labeled } from '@/Format/Labeled';
+import { Phone } from '@/Format/Phone';
+import { Stack } from 'react-bootstrap';
+import type Schema from './Schema';
+
+type Prefix = 'primary_address' | 'secondary_address_1' | 'secondary_address_2';
+
+type Props = { household: Schema };
+
+export default function Household({ household }: Props) {
+  return (
+    <Stack direction="vertical" gap={2}>
+      <Labeled
+        visible={!!anyFields(household, 'primary_address')}
+        label="Primary"
+      >
+        <Stack direction="vertical" gap={2}>
+          <Address {...prefixGroup(household, 'primary_address')} />
+          <Phone phone={household.primary_address_phone} />
+        </Stack>
+      </Labeled>
+      <Labeled
+        visible={!!anyFields(household, 'secondary_address_1')}
+        label="Secondary 1"
+      >
+        <Stack direction="vertical" gap={2}>
+          <Address {...prefixGroup(household, 'secondary_address_1')} />
+          <Phone phone={household.secondary_address_1_phone} />
+        </Stack>
+      </Labeled>
+      <Labeled
+        visible={!!anyFields(household, 'secondary_address_2')}
+        label="Secondary 2"
+      >
+        <Stack direction="vertical" gap={2}>
+          <Address {...prefixGroup(household, 'secondary_address_2')} />
+          <Phone phone={household.secondary_address_2_phone} />
+        </Stack>
+      </Labeled>
+    </Stack>
+  );
+}
+
+function anyFields(household: Schema, prefix: Prefix) {
+  return (Object.keys(household) as (keyof Schema)[])
+    .filter((key) => key.startsWith(prefix))
+    .reduce((exists, key) => exists || !!household[key], false);
+}
+
+function prefixGroup(household: Schema, prefix: Prefix): AddressProps {
+  return {
+    lines: [
+      household[`${prefix}_line_1`],
+      household[`${prefix}_line_2`],
+      household[`${prefix}_line_3`]
+    ],
+    city: household[`${prefix}_city`],
+    state_or_province: household[`${prefix}_state_or_province`],
+    zip: household[`${prefix}_zip`],
+    country: household[`${prefix}_country`].description
+  };
+}
