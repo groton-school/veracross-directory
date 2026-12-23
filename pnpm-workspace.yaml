@@ -15,10 +15,10 @@ allowBuilds:
 catalogs:
   prod:
     '@delegated-token/authjs-veracross-impersonation': ^1.0.1
-    '@delegated-token/veracross': ^1.1.4
+    '@delegated-token/veracross': ^1.1.5
     '@groton/veracross-api': ^0.0.16
     next-auth: ^5.0.0-beta.32
-    next: ^16.5.2
+    next: ^16.5.3
   dev:
     '@battis/eslint': ^3.0.10
     '@battis/workspace': ^0.0.12
@@ -26,7 +26,7 @@ catalogs:
     '@types/node': ^24.19.5
     del-cli: ^8.0.1
     npm-run-all: ^4.1.5
-    typescript: ^7.0.2
+    typescript: ^6.0.3
 packages:
   - app
   - services/*
@@ -35,3 +35,4 @@ minimumReleaseAgeExclude:
   - '@battis/*'
   - '@groton/*'
   - '@delegated-token/*'
+  - monorepo-package-paths@1.0.5
