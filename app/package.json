@@ -29,7 +29,8 @@
     "react-bootstrap": "^2.10.10",
     "react-bootstrap-icons": "^1.11.6",
     "react-dom": "19.3.0",
-    "use-debounce": "^10.1.1"
+    "use-debounce": "^10.1.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@battis/eslint": "catalog:dev",
@@ -40,7 +41,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
     "sass": "^1.109.0",
     "typescript": "catalog:dev"
