@@ -1,10 +1,10 @@
 import { Debug } from '@/Format/Debug';
 import { Identifier } from '@/lib/Identifier';
 import { read } from './Actions/read';
-import ContactInfo from './Component';
+import Component from './Component';
 import { Properties } from './Properties';
 
-export default async function Loader({
+export default async function ContactInfo({
   id,
   ...props
 }: Identifier & Properties) {
@@ -12,7 +12,7 @@ export default async function Loader({
   if (contactInfo) {
     return (
       <Debug value={{ contactInfo }}>
-        <ContactInfo contactInfo={contactInfo} {...props} />
+        <Component contactInfo={contactInfo} {...props} />
       </Debug>
     );
   }

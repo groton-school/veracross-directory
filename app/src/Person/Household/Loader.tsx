@@ -1,14 +1,14 @@
 import { Debug } from '@/Format/Debug';
 import { Identifier } from '@/lib/Identifier';
 import { read } from './Actions/read';
-import Household from './Component';
+import Component from './Component';
 
-export default async function Loader({ id }: Identifier) {
+export default async function Household({ id }: Identifier) {
   const household = await read(id);
   if (household) {
     return (
       <Debug value={{ household }}>
-        <Household household={household} />
+        <Component household={household} />
       </Debug>
     );
   }

@@ -1,13 +1,13 @@
 import { Debug } from '@/Format/Debug';
 import { Identifier } from '@/lib/Identifier';
 import { read } from './Actions/read';
-import Alerts from './Component';
+import Component from './Component';
 
-export default async function Loader({ id }: Identifier) {
+export default async function Alerts({ id }: Identifier) {
   const alerts = await read(id);
   return (
     <Debug value={{ alerts }}>
-      <Alerts {...alerts} />
+      <Component {...alerts} />
     </Debug>
   );
 }

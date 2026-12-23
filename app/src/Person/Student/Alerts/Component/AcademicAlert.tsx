@@ -1,3 +1,5 @@
+'use client';
+
 import { Scaleable, scaleTo } from '@/Format/Scaleable';
 import { OverlayTrigger, Popover } from 'react-bootstrap';
 import { JournalText } from 'react-bootstrap-icons';
@@ -13,9 +15,10 @@ export function AcademicAlert({ academic_alert, size }: Props) {
   if (academic_alert) {
     return (
       <OverlayTrigger
+        trigger="hover"
         placement="bottom"
         overlay={
-          <Popover id={`academic-alert`}>
+          <Popover>
             <Popover.Header>Academic Alert</Popover.Header>
             <Popover.Body
               dangerouslySetInnerHTML={{ __html: academic_alert }}

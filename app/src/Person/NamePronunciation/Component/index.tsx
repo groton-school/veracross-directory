@@ -1,3 +1,5 @@
+'use client';
+
 import { scaleTo } from '@/Format/Scaleable';
 import Image from 'next/image';
 import Properties from '../Properties';

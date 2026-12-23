@@ -1,66 +1,41 @@
 'use server';
 
 import { Veracross } from '@delegated-token/veracross';
+import { read as readParent } from '../Parent/Actions/read';
+import Parent from '../Parent/Schema';
 import Person from '../Schema';
+import { read as readStaffFaculty } from '../StaffFaculty/Actions/read';
+import StaffFaculty from '../StaffFaculty/Schema';
+import { read as readStudent } from '../Student/Actions/read';
+import Student from '../Student/Schema';
 
-export async function read(id: number): Promise<Person> {
+export async function read(id: number): Promise<Person | undefined> {
   const roles = await Veracross.Data.PersonRoles.list({
     query: { person_id: id },
     header: { 'X-API-Value-Lists': 'include' }
   });
-  let staffulty = 0;
-  const person = (
-    await Promise.all(
-      roles
-        .map((role) => role.role_id)
-        .filter((role) => {
-          if (['Staff', 'Faculty'].includes(role.description)) {
-            return !staffulty++;
-          }
-          return ['Student', 'Parent'].includes(role.description);
-        })
-        .map((role) => {
-          switch (role.description) {
-            case 'Student':
-              return Veracross.Data.Students.read({
-                id,
-                header: { 'X-API-Value-Lists': 'include' }
-              });
-            case 'Parent':
-              return Veracross.Data.Parents.read({
-                id,
-                header: { 'X-API-Value-Lists': 'include' }
-              });
-            case 'Staff':
-            case 'Faculty':
-              return Veracross.Data.StaffFaculty.read({
-                id,
-                header: { 'X-API-Value-Lists': 'include' }
-              });
-          }
-        })
-    )
-  ).reduce(
-    (result, record) =>
-      ({
-        ...result,
-        ...record
-      }) as Person,
-    { roles }
-  ) as Person;
-
-  person.nick_name = person.preferred_name || person.first_name;
-  person.informal_name = [person.nick_name, person.last_name].join(' ');
-  person.formal_name = [
-    person.name_prefix.description.replace('<None>', ''),
-    person.nick_name,
-    person.last_name,
-    person.name_suffix.description.replace('<None>', ''),
-    person.graduation_year ? `’${person.graduation_year % 100}` : null
-  ]
-    .join(' ')
-    .replace(/ +/, ' ')
-    .trim();
-
-  return person;
+  const facets: (Student | Parent | StaffFaculty | undefined)[] = [];
+  await Promise.allSettled(
+    roles.map(async ({ role_id: { description } }) => {
+      switch (description) {
+        case 'Student':
+          facets.push(await readStudent(id));
+          break;
+        case 'Parent':
+          facets.push(await readParent(id));
+          break;
+        case 'Faculty':
+        case 'Staff':
+          facets.push(await readStaffFaculty(id));
+          break;
+      }
+    })
+  );
+  const person = facets
+    .filter((facet) => !!facet)
+    .reduce((person, facet) => ({ ...person, ...facet }), { roles } as Person);
+  if (person?.id) {
+    return person as Person;
+  }
+  return undefined;
 }

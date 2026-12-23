@@ -1,6 +1,5 @@
-import Person from '@/Person/Schema';
-import ContactInfo from './Schema';
+import { NameFormats } from '@/Person/Schema';
 
 export interface Properties {
-  person: Person;
+  person: NameFormats;
 }

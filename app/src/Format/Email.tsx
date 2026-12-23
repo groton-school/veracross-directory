@@ -1,7 +1,7 @@
-import Person from '@/Person/Schema';
+import { NameFormats } from '@/Person/Schema';
 
 interface Props {
-  person: Person;
+  person: NameFormats;
   email: string | null;
 }
 

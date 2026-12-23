@@ -1,33 +1,32 @@
-import { Suspense } from 'react';
-import { Stack } from 'react-bootstrap';
-import Alerts from './Alerts/Loader';
-import ContactInfo from './ContactInfo/Loader';
-import Household from './Household/Loader';
-import NamePronunciation from './NamePronunciation/Loader';
-import Photo from './Photo/Loader';
+import { notFound } from 'next/navigation';
+import Parent from './Parent/Component';
+import ParentSchema from './Parent/Schema';
 import Schema from './Schema';
+import StaffFaculty from './StaffFaculty/Component';
+import StaffFacultySchema from './StaffFaculty/Schema';
+import Student from './Student/Component';
+import StudentSchema from './Student/Schema';
 
 type Props = { person: Schema };
 
 export default function Person({ person }: Props) {
-  return (
-    <Stack direction="vertical" gap={3}>
-      <Stack direction="horizontal" gap={2}>
-        <Photo id={person.id} person={person} size={3} />
-        <h1>{person.formal_name}</h1>
-        <Suspense>
-          <NamePronunciation id={person.id} person={person} />
-        </Suspense>
-        <Suspense>
-          <Alerts id={person.id} />
-        </Suspense>
-      </Stack>
-      <Suspense>
-        <ContactInfo id={person.id} person={person} />
-      </Suspense>
-      <Suspense>
-        <Household id={person.household_id} />
-      </Suspense>
-    </Stack>
-  );
+  let isStudent = false;
+  let isParent = false;
+  let isStaffFaculty = false;
+  for (const {
+    role_id: { description }
+  } of person.roles) {
+    isStudent = isStudent || description === 'Student';
+    isParent = isParent || description === 'Parent';
+    isStaffFaculty =
+      isStaffFaculty || description == 'Staff' || description === 'Faculty';
+  }
+  if (isStudent) {
+    return <Student person={person as StudentSchema} />;
+  } else if (isStaffFaculty) {
+    return <StaffFaculty person={person as StaffFacultySchema} />;
+  } else if (isParent) {
+    return <Parent person={person as ParentSchema} />;
+  }
+  notFound();
 }
