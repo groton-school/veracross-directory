@@ -1,5 +1,5 @@
-import { NameFormats } from '@/Person/Schema';
+import { FormattedNames } from '../Schema/FormattedNames';
 
 export interface Properties {
-  person: NameFormats;
+  person: FormattedNames;
 }

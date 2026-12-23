@@ -1,6 +1,6 @@
 import { Scaleable } from '@/Format/Scaleable';
-import { NameFormats } from '@/Person/Schema';
+import { FormattedNames } from '../Schema/FormattedNames';
 
 export default interface Properties extends Scaleable {
-  person: NameFormats;
+  person: FormattedNames;
 }

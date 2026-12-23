@@ -1,12 +1,13 @@
 import { Identifier } from '@/lib/Identifier';
 import NamePronunciation from '@/Person/NamePronunciation/Loader';
 import Photo from '@/Person/Photo/Loader';
-import { NameFormats } from '@/Person/Schema';
+import { FormattedNames } from '@/Person/Schema/FormattedNames';
+import { XProp } from '@/Person/Schema/XProp';
 import { JSX, PropsWithChildren, Suspense } from 'react';
 import { Stack } from 'react-bootstrap';
 
 type Props = Identifier & {
-  person: NameFormats;
+  person: FormattedNames;
   alerts?: Promise<JSX.Element>;
 } & PropsWithChildren;
 
@@ -17,7 +18,7 @@ export function Profile({ alerts, children, ...props }: Props) {
         <Suspense>
           <Photo {...props} size={3} />
         </Suspense>
-        <h1>{props.person.formal_name}</h1>
+        <h1>{props.person[XProp.FormalName]}</h1>
         <Suspense>
           <NamePronunciation {...props} size={1.5} />
         </Suspense>

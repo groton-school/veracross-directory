@@ -1,5 +1,5 @@
-import { NameFormats } from '@/Person/Schema';
-import { Veracross } from '@delegated-token/veracross';
+import type { Veracross } from '@delegated-token/veracross';
+import type { FormattedNames } from '../Schema/FormattedNames';
 
 export default interface Student
-  extends Veracross.Data.Students.ReadStudentExpanded, NameFormats {}
+  extends Veracross.Data.Students.ReadStudentExpanded, FormattedNames {}

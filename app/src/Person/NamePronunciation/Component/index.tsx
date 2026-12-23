@@ -1,6 +1,7 @@
 'use client';
 
 import { scaleTo } from '@/Format/Scaleable';
+import { XProp } from '@/Person/Schema/XProp';
 import Image from 'next/image';
 import Properties from '../Properties';
 import Schema from '../Schema';
@@ -22,7 +23,7 @@ export default function NamePronunciation({
     <span onClick={play} className="name-pronunciation">
       <Image
         src={icon}
-        alt={`Click to hear ${person.informal_name} pronounced`}
+        alt={`Click to hear ${person[XProp.InformalName]} pronounced`}
         style={{
           objectFit: 'cover',
           ...scaleTo(size)

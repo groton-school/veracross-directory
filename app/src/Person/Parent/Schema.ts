@@ -1,5 +1,5 @@
-import { Veracross } from '@delegated-token/veracross';
-import { NameFormats } from '../Schema';
+import type { Veracross } from '@delegated-token/veracross';
+import type { FormattedNames } from '../Schema/FormattedNames';
 
 export default interface Parent
-  extends Veracross.Data.Parents.ReadParentExpanded, NameFormats {}
+  extends Veracross.Data.Parents.ReadParentExpanded, FormattedNames {}

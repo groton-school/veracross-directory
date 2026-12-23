@@ -1,7 +1,8 @@
-import { NameFormats } from '@/Person/Schema';
+import { FormattedNames } from '@/Person/Schema/FormattedNames';
+import { XProp } from '@/Person/Schema/XProp';
 
 interface Props {
-  person: NameFormats;
+  person: FormattedNames;
   email: string | null;
 }
 
@@ -11,7 +12,7 @@ export function Email({ person, email }: Props) {
       <div>
         <a
           href={`mailto:${encodeURIComponent(
-            `"${person.informal_name}"<`
+            `"${person[XProp.InformalName]}"<`
           )}${email}${encodeURIComponent('>')}`}
         >
           <code>{email}</code>
