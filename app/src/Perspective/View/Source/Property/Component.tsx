@@ -1,42 +1,49 @@
 'use client';
 
 import { RawJSON } from '@/Format/RawJSON';
-import { isEmpty } from '@/lib/isEmpty';
-import { isExpanded } from '@/lib/isExpanded';
+import { isEmpty } from '@/lib/Empty';
+import { isExpanded } from '@/lib/Expanded';
+import { isPersonId } from '@/lib/PersonId';
 import { Col, FloatingLabel, Form, InputGroup, Row } from 'react-bootstrap';
 import { useFormContext } from 'react-hook-form';
-import Source from '../Model';
+import Source from '../Schema';
 import Schema from './Schema';
 
-type Props = { field: Schema; example?: unknown };
+type Props = { property: Schema; example?: unknown; unmatched?: boolean };
 
-export default function Property({ field, example }: Props) {
+export default function Property({
+  property,
+  example,
+  unmatched = false
+}: Props) {
   const { register } = useFormContext<Source>();
 
-  const exampleDescription = isExpanded(example)
+  const value = isExpanded(example)
     ? example.description
-    : example;
+    : isPersonId(example)
+      ? example.name
+      : example;
 
   return (
     <Form.Group className="mb-2">
       <Row>
         <Col sm={5}>
           <InputGroup>
-            <FloatingLabel label={field.name}>
+            <FloatingLabel
+              label={unmatched ? <del>{property.name}</del> : property.name}
+            >
               <Form.Control
-                {...register(`properties.${field.name}.label`)}
-                placeholder={field.name}
+                {...register(`properties.${property.name}.label`)}
+                placeholder={property.name}
               />
             </FloatingLabel>
             <InputGroup.Checkbox
-              {...register(`properties.${field.name}.visible`)}
+              {...register(`properties.${property.name}.visible`)}
             />
           </InputGroup>
         </Col>
         <Col sm={7} className="mt-2">
-          {isEmpty(exampleDescription) ? null : (
-            <RawJSON json={exampleDescription} />
-          )}
+          {isEmpty(value) ? null : <RawJSON json={value} />}
         </Col>
       </Row>
     </Form.Group>

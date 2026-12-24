@@ -33,8 +33,9 @@ export default class Source implements Schema {
     );
   }
 
-  private constructor({ name, properties }: Schema) {
+  private constructor({ name, exampleId, properties }: Schema) {
     this.#name = name;
+    this.#exampleId = exampleId;
     this.#properties = Object.fromEntries(
       Object.entries(properties).map(([name, data]) => [
         name,

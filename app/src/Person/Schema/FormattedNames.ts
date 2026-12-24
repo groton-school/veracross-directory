@@ -1,4 +1,4 @@
-import { isNonempty } from '@/lib/isEmpty';
+import { isNonempty } from '@/lib/Empty';
 import { VCPerson } from './Person';
 import { XProp } from './XProp';
 
