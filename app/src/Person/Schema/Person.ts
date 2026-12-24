@@ -11,7 +11,7 @@ const schema = z.object({
       })
     })
   ),
-  id: z.number().int().positive()
+  id: z.number().int()
 });
 
 export type VCPerson =

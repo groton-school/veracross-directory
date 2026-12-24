@@ -5,7 +5,6 @@ import Person from './Component';
 
 export default async function Loader({ id }: { id: number }) {
   const person = await read(id);
-  console.log({ loader: person });
   if (person) {
     return (
       <Debug value={{ person }}>

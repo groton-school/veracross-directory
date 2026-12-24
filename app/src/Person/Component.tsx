@@ -7,7 +7,6 @@ import Student from './Student/Component';
 type Props = { person: Schema };
 
 export default function Person({ person }: Props) {
-  console.log({ component: person });
   if (isStudent(person)) {
     return <Student person={person} />;
   } else if (isStaffFaculty(person)) {
