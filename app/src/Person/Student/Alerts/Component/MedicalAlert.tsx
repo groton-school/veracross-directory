@@ -1,6 +1,7 @@
 'use client';
 
 import { Scaleable, scaleTo } from '@/Format/Scaleable';
+import { JSX } from 'react';
 import { OverlayTrigger, Popover } from 'react-bootstrap';
 import { HeartPulseFill } from 'react-bootstrap-icons';
 
@@ -8,11 +9,11 @@ import './styles.scss';
 
 type Props = Scaleable & {
   medical_alert?: string | null;
-  health?: string | null;
+  allergies?: Promise<JSX.Element>;
 };
 
-export function MedicalAlert({ medical_alert, health, size }: Props) {
-  if (medical_alert || health) {
+export function MedicalAlert({ allergies, medical_alert, size }: Props) {
+  if (medical_alert) {
     return (
       <OverlayTrigger
         trigger="hover"
@@ -20,11 +21,7 @@ export function MedicalAlert({ medical_alert, health, size }: Props) {
         overlay={
           <Popover>
             <Popover.Header>Medical Alert</Popover.Header>
-            <Popover.Body
-              dangerouslySetInnerHTML={{
-                __html: [medical_alert, health].join('<br/><br/>')
-              }}
-            />
+            <Popover.Body dangerouslySetInnerHTML={{ __html: medical_alert }} />
           </Popover>
         }
       >
