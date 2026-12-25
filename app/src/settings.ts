@@ -1,9 +1,12 @@
-/** Delay in milliseconds used to de-bounce form updates */
-export const DebounceDelayInMilliseconds = 750;
+/** Number of milliseconds of user inactivity to trigger an autosave */
+export const DebounceDelayInMilliseconds = undefined;
 
-/** Last month of the academic year (used to calculate what the current academic year is) */
+/**
+ * Last month in the academic year (any month after this is in an academic year
+ * that starts this year, this month or before  is in an academic year that
+ * started last year) */
 export const LastMonthInAcademicYear = 6;
 
-/** For use instead of loading another file over the network */
+/** Literally a transparent pixel */
 export const TransparentPixelDataUrl =
   'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';
