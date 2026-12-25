@@ -1,7 +1,7 @@
 'use client';
 
-import { Accordion, Stack } from 'react-bootstrap';
-import Schema from './Schema';
+import { Accordion, Card } from 'react-bootstrap';
+import type Schema from './Schema';
 import Source from './Source/Component';
 
 type Props = { view: Schema };
@@ -10,13 +10,15 @@ export default function View({ view }: Props) {
   const name = `${view.viewers.join('/')} viewing ${view.subjects.join('/')}`;
   const [first] = Object.keys(view.sources);
   return (
-    <Stack>
-      <h2>{name}</h2>
-      <Accordion defaultActiveKey={first}>
-        {Object.entries(view.sources).map(([name, source], i) => (
-          <Source key={i} source={source} />
-        ))}
-      </Accordion>
-    </Stack>
+    <Card>
+      <Card.Body>
+        <Card.Title>{name}</Card.Title>
+        <Accordion defaultActiveKey={first}>
+          {Object.entries(view.sources).map(([name, source]) => (
+            <Source viewId={view.id} key={name} source={source} />
+          ))}
+        </Accordion>
+      </Card.Body>
+    </Card>
   );
 }

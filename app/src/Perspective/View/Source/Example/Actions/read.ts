@@ -8,9 +8,9 @@ import { read as Photo } from '@/Person/Photo/Actions/read';
 import { read as StaffFaculty } from '@/Person/StaffFaculty/Actions/read';
 import { read as Student } from '@/Person/Student/Actions/read';
 import { read as Alerts } from '@/Person/Student/Alerts/Actions/read';
+import type Example from '@/Perspective/View/Source/Example/Schema';
+import type Source from '@/Perspective/View/Source/Schema';
 import { Veracross } from '@delegated-token/veracross';
-import Source from '../../Schema';
-import Example from '../Schema';
 
 const map: Record<string, (id: number) => Promise<Example>> = {
   [Veracross.Data.Parents.READ_SCOPE]: Parent,

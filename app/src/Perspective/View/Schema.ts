@@ -1,7 +1,8 @@
-import { Role } from '@/Role';
-import Source from './Source/Schema';
+import type { Role } from '@/Role';
+import type Source from './Source/Schema';
 
 export default interface View {
+  id: string;
   viewers: Role[];
   subjects: Role[];
   sources: Record<string, Source>;

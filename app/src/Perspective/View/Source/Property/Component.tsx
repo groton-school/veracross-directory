@@ -6,8 +6,8 @@ import { isExpanded } from '@/lib/Expanded';
 import { isPersonId } from '@/lib/PersonId';
 import { Col, FloatingLabel, Form, InputGroup, Row } from 'react-bootstrap';
 import { useFormContext } from 'react-hook-form';
-import Source from '../Schema';
-import Schema from './Schema';
+import type Source from '../Schema';
+import type Schema from './Schema';
 
 type Props = { property: Schema; example?: unknown; unmatched?: boolean };
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import {
   Accordion,
   AccordionContext,
@@ -8,66 +8,54 @@ import {
   Form
 } from 'react-bootstrap';
 import { FormProvider, useForm } from 'react-hook-form';
-import { read } from './Example/Actions/read';
-import Example from './Example/Schema';
-import Property from './Property/Component';
-import Schema from './Schema';
+import { useExample } from '../Example/Hook';
+import Property from '../Property/Component';
+import { useDefaultProperties } from '../Property/Hook';
+import Schema from '../Schema';
+import { useAutoSave } from './AutoSave';
 
-type Props = { source: Schema };
+type Props = { viewId: string; source: Schema };
 
-export default function Source({ source }: Props) {
+export default function Source({ viewId, source }: Props) {
   const { activeEventKey } = useContext(AccordionContext);
   const expanded = Array.isArray(activeEventKey)
     ? activeEventKey.includes(source.name)
     : activeEventKey === source.name;
-  const [example, setExample] = useState<Example>();
-  const [loaded, setLoaded] = useState(false);
 
   const methods = useForm<Schema>({ defaultValues: source });
-  const { handleSubmit, register } = methods;
+  const { register, getValues } = methods;
 
-  useEffect(() => {
-    if (!expanded || loaded) {
-      return;
-    }
+  const { example, invalidate } = useExample(expanded, getValues);
 
-    let canceled = false;
+  useDefaultProperties({ example, methods });
 
-    async function load() {
-      const result = await read(source);
-      if (!canceled) {
-        setExample(result);
-        setLoaded(true);
-      }
-    }
-
-    void load();
-
-    return () => {
-      canceled = true;
-    };
-  }, [expanded, loaded, source]);
+  useAutoSave({
+    viewId,
+    sourceName: source.name,
+    methods,
+    onExampleIdChange: invalidate
+  });
 
   return (
     <FormProvider {...methods}>
-      <Form onSubmit={handleSubmit(console.log)}>
+      <Form>
         <Accordion.Item eventKey={source.name}>
           <Accordion.Header>{source.name}</Accordion.Header>
           <Accordion.Body>
             <Form.Group className="col-sm-5 mb-3">
-              <FloatingLabel label="example ID">
+              <FloatingLabel label="Example ID">
                 <Form.Control {...register('exampleId')} placeholder="" />
               </FloatingLabel>
             </Form.Group>
             {Object.entries(source.properties)
               .filter(([name]) => !Object.keys(example || {}).includes(name))
-              .map(([_, property], i) => (
-                <Property key={i} property={property} unmatched />
+              .map(([name, property]) => (
+                <Property key={name} property={property} unmatched />
               ))}
             {example
-              ? Object.entries(example).map(([name, example], i) => (
+              ? Object.entries(example).map(([name, example]) => (
                   <Property
-                    key={i}
+                    key={name}
                     property={source.properties[name] || { name }}
                     example={example}
                   />

@@ -1,4 +1,4 @@
-import Property from './Property/Schema';
+import type Property from './Property/Schema';
 
 export default interface Source {
   name: string;

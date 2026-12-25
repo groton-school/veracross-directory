@@ -1,37 +1,37 @@
-import Schema from './Schema';
+import type Schema from './Schema';
 
 export default class Property implements Schema {
-  private _name: string;
-  private _label?: string;
-  private _visible: boolean;
+  #name: string;
+  #label?: string | null;
+  #visible: boolean;
 
   public get name() {
-    return this._name;
+    return this.#name;
   }
   protected set name(name) {
-    this._name = name;
+    this.#name = name;
   }
 
   public get label() {
-    return this._label;
+    return this.#label;
   }
 
   protected set label(label) {
-    this._label = label;
+    this.#label = label;
   }
 
   public get visible() {
-    return this._visible;
+    return this.#visible;
   }
 
   protected set visible(visible) {
-    this._visible = visible;
+    this.#visible = visible;
   }
 
   private constructor({ name, label, visible = false }: Schema) {
-    this._name = name;
-    this._label = label;
-    this._visible = visible;
+    this.#name = name;
+    this.#label = label;
+    this.#visible = visible;
   }
 
   public static from(data: Schema): Property {

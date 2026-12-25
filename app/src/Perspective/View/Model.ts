@@ -1,11 +1,16 @@
-import { Role } from '@/Role';
-import Schema from './Schema';
+import type { Role } from '@/Role';
+import type Schema from './Schema';
 import Source from './Source/Model';
 
 export default class View implements Schema {
+  #id: string;
   #viewers: Role[];
   #subjects: Role[];
   #sources: Record<string, Source>;
+
+  public get id() {
+    return this.#id;
+  }
 
   public get viewers() {
     return this.#viewers;
@@ -38,7 +43,8 @@ export default class View implements Schema {
     );
   }
 
-  private constructor({ viewers, subjects, sources }: Schema) {
+  private constructor({ id, viewers, subjects, sources }: Schema) {
+    this.#id = id;
     this.#viewers = viewers;
     this.#subjects = subjects;
     this.#sources = Object.fromEntries(
@@ -77,6 +83,7 @@ export default class View implements Schema {
 
   public toSchema(): Schema {
     return {
+      id: this.id,
       viewers: this.viewers,
       subjects: this.subjects,
       sources: Object.fromEntries(

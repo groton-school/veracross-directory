@@ -1,9 +1,9 @@
 'use client';
 
-import { Role } from '@/Role';
+import type { Role } from '@/Role';
 import { Col, Nav, Row, Tab } from 'react-bootstrap';
 import View from './View/Component';
-import Schema from './View/Schema';
+import type Schema from './View/Schema';
 
 type Props = {
   viewer: Role;
@@ -11,27 +11,25 @@ type Props = {
 };
 
 export default function Perspective({ viewer, views }: Props) {
-  const [first] = views;
+  const [{ id }] = views;
   return (
     <>
       <h1>{viewer} viewing…</h1>
-      <Tab.Container defaultActiveKey={first.subjects.join('/')}>
+      <Tab.Container defaultActiveKey={id}>
         <Row>
           <Col sm={3}>
             <Nav variant="pills" className="flex-column">
-              {views.map(({ subjects }, i) => (
-                <Nav.Item key={i}>
-                  <Nav.Link eventKey={subjects.join('/')}>
-                    {subjects.join('/')}
-                  </Nav.Link>
+              {views.map(({ id, subjects }) => (
+                <Nav.Item key={id}>
+                  <Nav.Link eventKey={id}>{subjects.join('/')}</Nav.Link>
                 </Nav.Item>
               ))}
             </Nav>
           </Col>
           <Col sm={9}>
             <Tab.Content>
-              {views.map((view, i) => (
-                <Tab.Pane key={i} eventKey={view.subjects.join('/')}>
+              {views.map((view) => (
+                <Tab.Pane key={view.id} eventKey={view.id}>
                   <View view={view} />
                 </Tab.Pane>
               ))}
