@@ -3,7 +3,7 @@ import type Source from './Source/Schema';
 
 export default interface View {
   id: string;
-  viewers: Role[];
-  subjects: Role[];
+  viewer: Role;
+  subject: Role;
   sources: Record<string, Source>;
 }
