@@ -1,8 +1,8 @@
 'use server';
 
-import { Role } from '@/Role';
+import { views } from '@/db';
+import type { Role } from '@/Role';
 import View from '../Model';
-import { views } from './views';
 
 export async function list(role: Role): Promise<View[]> {
   return (
