@@ -1,12 +1,13 @@
-import { scaleTo } from '@/Format/Scaleable';
+import { Scaleable, scaleTo } from '@/Format/Scaleable';
 import { Image } from 'react-bootstrap';
+import { usePerson } from '../Context';
 import { XProp } from '../Schema/XProp';
-import Properties from './Properties';
 import Schema from './Schema';
 
-type Props = Properties & { photo: Schema };
+type Props = { photo: Schema } & Scaleable;
 
-export default function Photo({ person, photo, size }: Props) {
+export default function Photo({ photo, size }: Props) {
+  const { person } = usePerson();
   return (
     <div className="ratio ratio-1x1" style={scaleTo(size)}>
       <Image

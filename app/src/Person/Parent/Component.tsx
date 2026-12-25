@@ -1,20 +1,20 @@
-import { Debug } from '@/Format/Debug';
 import { Profile } from '@/Format/Profile';
+import { usePerson } from '@/Person/Context';
 import { Suspense } from 'react';
 import ContactInfo from '../ContactInfo/Loader';
 import Household from '../Household/Loader';
-import Schema from './Schema';
 
-type Props = { person: Schema };
-
-export default function Parent({ person }: Props) {
+export default function Parent() {
+  const {
+    person: { id, household_id }
+  } = usePerson();
   return (
-    <Profile id={person.id} person={person}>
+    <Profile id={id}>
       <Suspense>
-        <ContactInfo id={person.id} person={person} />
+        <ContactInfo id={id} />
       </Suspense>
       <Suspense>
-        <Household id={person.household_id} />
+        <Household id={household_id} />
       </Suspense>
     </Profile>
   );

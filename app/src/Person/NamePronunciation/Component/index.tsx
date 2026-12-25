@@ -1,19 +1,16 @@
 'use client';
 
-import { scaleTo } from '@/Format/Scaleable';
+import { Scaleable, scaleTo } from '@/Format/Scaleable';
+import { usePerson } from '@/Person/Context';
 import { XProp } from '@/Person/Schema/XProp';
 import Image from 'next/image';
-import Properties from '../Properties';
 import Schema from '../Schema';
 import icon from './noun-ear-1616239.svg';
 
-type Props = Properties & { namePronunciation: Schema };
+type Props = { namePronunciation: Schema } & Scaleable;
 
-export default function NamePronunciation({
-  person,
-  namePronunciation,
-  size
-}: Props) {
+export default function NamePronunciation({ namePronunciation, size }: Props) {
+  const { person } = usePerson();
   const play = () => {
     const audio = new Audio(namePronunciation.value);
     audio.play();

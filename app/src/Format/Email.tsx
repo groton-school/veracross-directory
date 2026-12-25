@@ -1,12 +1,12 @@
-import { FormattedNames } from '@/Person/Schema/FormattedNames';
+import { usePerson } from '@/Person/Context';
 import { XProp } from '@/Person/Schema/XProp';
 
 interface Props {
-  person: FormattedNames;
   email: string | null;
 }
 
-export function Email({ person, email }: Props) {
+export function Email({ email }: Props) {
+  const { person } = usePerson();
   if (email) {
     return (
       <div>

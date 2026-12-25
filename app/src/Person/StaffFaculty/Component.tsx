@@ -1,21 +1,21 @@
 import { Profile } from '@/Format/Profile';
 import ContactInfo from '@/Person/ContactInfo/Loader';
 import { Suspense } from 'react';
+import { usePerson } from '../Context';
 import Household from '../Household/Loader';
 import Schema from './Schema';
 
-type Props = {
-  person: Schema;
-};
-
-export default function StaffFaculty({ person }: Props) {
+export default function StaffFaculty() {
+  const {
+    person: { id, household_id }
+  } = usePerson();
   return (
-    <Profile id={person.id} person={person}>
+    <Profile id={id}>
       <Suspense>
-        <ContactInfo id={person.id} person={person} />
+        <ContactInfo id={id} />
       </Suspense>
       <Suspense>
-        <Household id={person.household_id} />
+        <Household id={household_id} />
       </Suspense>
     </Profile>
   );

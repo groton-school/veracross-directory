@@ -1,16 +1,25 @@
-import { Debug } from '@/Format/Debug';
 import { notFound } from 'next/navigation';
 import { read } from './Actions/read';
-import Person from './Component';
+import Context from './Context';
+import Parent from './Parent/Component';
+import { isParent, isStaffFaculty, isStudent } from './Schema';
+import StaffFaculty from './StaffFaculty/Component';
+import Student from './Student/Component';
 
-export default async function Loader({ id }: { id: number }) {
+export default async function Person({ id }: { id: number }) {
   const person = await read(id);
   if (person) {
-    return (
-      <Debug value={{ person }}>
-        <Person person={person} />
-      </Debug>
-    );
+    const component = isStudent(person) ? (
+      <Student />
+    ) : isStaffFaculty(person) ? (
+      <StaffFaculty />
+    ) : isParent(person) ? (
+      <Parent />
+    ) : null;
+    if (component) {
+      return <Context person={person}>{component}</Context>;
+    }
+    throw new Error('Person has no viewable roles', { cause: person });
   }
   notFound();
 }
