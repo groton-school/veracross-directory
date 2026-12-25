@@ -1,3 +1,5 @@
+import 'server-only';
+
 import type { Role } from '@/Role';
 import type Schema from './Schema';
 import Source from './Source/Model';

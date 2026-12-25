@@ -7,7 +7,7 @@ import Source from './Source/Component';
 type Props = { view: Schema };
 
 export default function View({ view }: Props) {
-  const name = `${view.viewers.join('/')} viewing ${view.subjects.join('/')}`;
+  const name = `${view.viewer} viewing ${view.subject}`;
   const [first] = Object.keys(view.sources);
   return (
     <Card>

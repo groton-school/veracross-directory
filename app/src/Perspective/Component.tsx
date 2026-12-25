@@ -19,9 +19,9 @@ export default function Perspective({ viewer, views }: Props) {
         <Row>
           <Col sm={3}>
             <Nav variant="pills" className="flex-column">
-              {views.map(({ id, subjects }) => (
+              {views.map(({ id, subject }) => (
                 <Nav.Item key={id}>
-                  <Nav.Link eventKey={id}>{subjects.join('/')}</Nav.Link>
+                  <Nav.Link eventKey={id}>{subject}</Nav.Link>
                 </Nav.Item>
               ))}
             </Nav>
