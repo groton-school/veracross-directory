@@ -34,10 +34,7 @@ export function useAutoSave({
 
   useEffect(() => {
     const debouncedUpdate = debounce(async () => {
-      const values = getValues();
-      const dirty = dirtyFieldsRef.current;
-      const patch = getDirtyValues(values, dirty);
-      console.log('[autoSave] firing', { dirty, patch });
+      const patch = getDirtyValues(getValues(), dirtyFieldsRef.current);
 
       if (Object.keys(patch).length === 0) return;
 
@@ -46,7 +43,6 @@ export function useAutoSave({
         sourceName,
         patch
       });
-      console.log('[autoSave] updated response', updated);
 
       reset(updated, { keepFieldsRef: true });
 
@@ -58,7 +54,6 @@ export function useAutoSave({
     const unsubscribe = subscribe({
       formState: { values: true },
       callback: (data) => {
-        console.log('[autoSave] subscribe', data);
         debouncedUpdate();
       }
     });
