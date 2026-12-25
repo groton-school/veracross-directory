@@ -1,6 +1,7 @@
 import z from 'zod';
 
 // TODO reimplement so that Roles are based on those available from Axiom
+// Issue URL: https://github.com/groton-school/veracross-directory/issues/21
 const schema = z.enum(['Student', 'Parent', 'Faculty', 'Staff']);
 
 export type Role = z.infer<typeof schema>;
