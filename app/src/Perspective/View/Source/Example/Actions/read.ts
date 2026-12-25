@@ -1,6 +1,7 @@
 'use server';
 
 import { read as ContactInfo } from '@/Person/ContactInfo/Actions/read';
+import { read as Health } from '@/Person/Health/Actions/read';
 import { read as Household } from '@/Person/Household/Actions/read';
 import { read as NamePronunciation } from '@/Person/NamePronunciation/Actions/read';
 import { read as Parent } from '@/Person/Parent/Actions/read';
@@ -18,10 +19,12 @@ const map: Record<string, (id: number) => Promise<Example>> = {
   [Veracross.Data.Students.READ_SCOPE]: Student,
 
   [Veracross.Data.PersonPhotos.LIST_SCOPE]: Photo,
-  [Veracross.Data.PersonReferenceNumber.LIST_SCOPE]: NamePronunciation,
+  [Veracross.Data.PersonReferenceNumber.LIST_SCOPE + '#3102']:
+    NamePronunciation,
   [Veracross.Data.Academics.StudentAlerts.READ_SCOPE]: Alerts,
   [Veracross.Data.ContactInfo.READ_SCOPE]: ContactInfo,
-  [Veracross.Data.Households.READ_SCOPE]: Household
+  [Veracross.Data.Households.READ_SCOPE]: Household,
+  [Veracross.Data.Health.Patients.READ_SCOPE]: Health
 };
 
 export async function read({ name, exampleId }: Omit<Source, 'properties'>) {
