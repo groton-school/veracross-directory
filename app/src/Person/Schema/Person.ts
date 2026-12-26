@@ -3,6 +3,7 @@ import z from 'zod';
 import { XProp } from './XProp';
 
 // TODO improve blunt-force schema for Person
+// Issue URL: https://github.com/groton-school/veracross-directory/issues/24
 const schema = z.object({
   [XProp.NickName]: z.string().nullable().optional(),
   [XProp.InformalName]: z.string(),
