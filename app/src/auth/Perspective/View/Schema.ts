@@ -4,11 +4,13 @@ import { schema as sourceSchema } from './Source/Schema';
 
 /*
  * TODO implement relationship-based perspective modifiers
+ Issue URL: https://github.com/groton-school/veracross-directory/issues/23
  *   e.g. Parent:Student+Child or Student:Student+Sibling
  */
 
 /*
  * TODO implement structural perspective modifiers
+ Issue URL: https://github.com/groton-school/veracross-directory/issues/22
  *   e.g. Faculty:Student+Advisor or Faculty:Parent+Dormhead
  */
 
