@@ -12,7 +12,6 @@ type Props = {
 
 export default function Perspective({ viewer, views }: Props) {
   const [{ id } = {}] = views;
-  console.log({ viewer, views, id });
   return (
     <>
       <h1>{viewer} viewing…</h1>

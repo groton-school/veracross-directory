@@ -8,7 +8,6 @@ type Props = { user: User } & PropsWithChildren;
 
 export default async function Perspective({ user, children }: Props) {
   const perspective = await read(user);
-  console.log({ perspective });
   if (perspective) {
     return <Provider perspective={perspective}>{children}</Provider>;
   }
