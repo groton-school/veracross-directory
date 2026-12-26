@@ -1,3 +1,5 @@
+'use client';
+
 import { usePerson } from '@/Person/Context';
 import { XProp } from '@/Person/Schema/XProp';
 

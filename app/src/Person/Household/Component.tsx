@@ -1,45 +1,59 @@
 import { Address, Props as AddressProps } from '@/Format/Address';
 import { Labeled } from '@/Format/Labeled';
 import { Phone } from '@/Format/Phone';
-import { Stack } from 'react-bootstrap';
+import { Identifier } from '@/lib/Identifier';
+import { useEffect, useState } from 'react';
+import { Spinner, Stack } from 'react-bootstrap';
+import { read } from './Actions';
 import type Schema from './Schema';
 
 type Prefix = 'primary_address' | 'secondary_address_1' | 'secondary_address_2';
 
-type Props = { household: Schema };
-
-export default function Household({ household }: Props) {
-  return (
-    <Stack direction="vertical" gap={2}>
-      <Labeled
-        visible={!!anyFields(household, 'primary_address')}
-        label="Primary"
-      >
-        <Stack direction="vertical" gap={2}>
-          <Address {...prefixGroup(household, 'primary_address')} />
-          <Phone phone={household.primary_address_phone} />
-        </Stack>
-      </Labeled>
-      <Labeled
-        visible={!!anyFields(household, 'secondary_address_1')}
-        label="Secondary 1"
-      >
-        <Stack direction="vertical" gap={2}>
-          <Address {...prefixGroup(household, 'secondary_address_1')} />
-          <Phone phone={household.secondary_address_1_phone} />
-        </Stack>
-      </Labeled>
-      <Labeled
-        visible={!!anyFields(household, 'secondary_address_2')}
-        label="Secondary 2"
-      >
-        <Stack direction="vertical" gap={2}>
-          <Address {...prefixGroup(household, 'secondary_address_2')} />
-          <Phone phone={household.secondary_address_2_phone} />
-        </Stack>
-      </Labeled>
-    </Stack>
+export default function Household({ id }: Identifier) {
+  const [household, setHousehold] = useState<Schema | null | undefined>(
+    undefined
   );
+
+  useEffect(() => {
+    read(id).then(setHousehold);
+  }, [id]);
+
+  if (household === undefined) {
+    return <Spinner />;
+  } else if (household) {
+    return (
+      <Stack direction="vertical" gap={2}>
+        <Labeled
+          visible={!!anyFields(household, 'primary_address')}
+          label="Primary"
+        >
+          <Stack direction="vertical" gap={2}>
+            <Address {...prefixGroup(household, 'primary_address')} />
+            <Phone phone={household.primary_address_phone} />
+          </Stack>
+        </Labeled>
+        <Labeled
+          visible={!!anyFields(household, 'secondary_address_1')}
+          label="Secondary 1"
+        >
+          <Stack direction="vertical" gap={2}>
+            <Address {...prefixGroup(household, 'secondary_address_1')} />
+            <Phone phone={household.secondary_address_1_phone} />
+          </Stack>
+        </Labeled>
+        <Labeled
+          visible={!!anyFields(household, 'secondary_address_2')}
+          label="Secondary 2"
+        >
+          <Stack direction="vertical" gap={2}>
+            <Address {...prefixGroup(household, 'secondary_address_2')} />
+            <Phone phone={household.secondary_address_2_phone} />
+          </Stack>
+        </Labeled>
+      </Stack>
+    );
+  }
+  return null;
 }
 
 function anyFields(household: Schema, prefix: Prefix) {

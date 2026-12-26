@@ -1,12 +1,8 @@
-import { FirestoreAdapter } from '@groton/authjs-firestore-adapter';
-import Veracross, { User } from '@groton/authjs-veracross-provider';
-import NextAuth from 'next-auth';
+import 'server-only';
 
-declare module 'next-auth' {
-  interface Session {
-    user: User;
-  }
-}
+import { FirestoreAdapter } from '@groton/authjs-firestore-adapter';
+import Veracross from '@groton/authjs-veracross-provider';
+import NextAuth from 'next-auth';
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [Veracross],

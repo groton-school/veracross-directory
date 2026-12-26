@@ -1,42 +1,55 @@
 'use client';
 
 import type { Role } from '@/Person/Role';
-import { Col, Nav, Row, Tab } from 'react-bootstrap';
-import View from './View/Component';
-import type Schema from './View/Schema';
+import { notFound } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { Col, Nav, Row, Spinner, Tab } from 'react-bootstrap';
+import { list } from './View/Actions';
+import Component from './View/Component';
+import View from './View/Schema';
 
 type Props = {
   viewer: Role;
-  views: Schema[];
 };
 
-export default function Perspective({ viewer, views }: Props) {
-  const [{ id } = {}] = views;
-  return (
-    <>
-      <h1>{viewer} viewing…</h1>
-      <Tab.Container defaultActiveKey={id}>
-        <Row>
-          <Col sm={3}>
-            <Nav variant="pills" className="flex-column">
-              {views.map(({ id, subject }) => (
-                <Nav.Item key={id}>
-                  <Nav.Link eventKey={id}>{subject}</Nav.Link>
-                </Nav.Item>
-              ))}
-            </Nav>
-          </Col>
-          <Col sm={9}>
-            <Tab.Content>
-              {views.map((view) => (
-                <Tab.Pane key={view.id} eventKey={view.id}>
-                  <View view={view} />
-                </Tab.Pane>
-              ))}
-            </Tab.Content>
-          </Col>
-        </Row>
-      </Tab.Container>
-    </>
-  );
+export default function Perspective({ viewer }: Props) {
+  const [views, setViews] = useState<View[] | null | undefined>();
+
+  useEffect(() => {
+    list(viewer, true).then(setViews);
+  }, [viewer]);
+
+  if (views === undefined) {
+    return <Spinner />;
+  } else if (views) {
+    const [{ id }] = views;
+    return (
+      <>
+        <h1>{viewer} viewing…</h1>
+        <Tab.Container defaultActiveKey={id}>
+          <Row>
+            <Col sm={3}>
+              <Nav variant="pills" className="flex-column">
+                {Object.values(views).map(({ id, subject }) => (
+                  <Nav.Item key={id}>
+                    <Nav.Link eventKey={id}>{subject}</Nav.Link>
+                  </Nav.Item>
+                ))}
+              </Nav>
+            </Col>
+            <Col sm={9}>
+              <Tab.Content>
+                {views.map((view) => (
+                  <Tab.Pane key={view.id} eventKey={view.id}>
+                    <Component view={view} />
+                  </Tab.Pane>
+                ))}
+              </Tab.Content>
+            </Col>
+          </Row>
+        </Tab.Container>
+      </>
+    );
+  }
+  notFound();
 }

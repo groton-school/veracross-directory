@@ -1,4 +1,6 @@
-import { map } from './map';
+import 'server-only';
+
+import { map } from './map.server';
 import Property from './Property/Model';
 import type Schema from './Schema';
 

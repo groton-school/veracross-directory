@@ -5,16 +5,19 @@ import Schema from './Schema';
 
 type Value = { person: Schema };
 
-const context = createContext<Value | null>(null);
+const person = createContext<Value | null>(null);
 
 export function usePerson() {
-  const perspective = useContext(context);
-  if (!perspective) {
+  const context = useContext(person);
+  if (!context) {
     throw new Error('usePerspective must be used within Perspective');
   }
-  return perspective;
+  return context;
 }
 
-export default function Person({ person, children }: PropsWithChildren<Value>) {
-  return <context.Provider value={{ person }}>{children}</context.Provider>;
+export default function Person({
+  children,
+  ...value
+}: PropsWithChildren<Value>) {
+  return <person.Provider value={value}>{children}</person.Provider>;
 }

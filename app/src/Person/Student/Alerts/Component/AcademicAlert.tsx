@@ -1,17 +1,16 @@
 'use client';
 
-import { Scaleable, scaleTo } from '@/Format/Scaleable';
+import { useScale } from '@/Format/Scale';
 import { OverlayTrigger, Popover } from 'react-bootstrap';
 import { JournalText } from 'react-bootstrap-icons';
 
 import './styles.scss';
 
-type Props = Scaleable & {
+type Props = {
   academic_alert?: string | null;
-  health?: string | null;
 };
 
-export function AcademicAlert({ academic_alert, size }: Props) {
+export function AcademicAlert({ academic_alert }: Props) {
   if (academic_alert) {
     return (
       <OverlayTrigger
@@ -27,7 +26,7 @@ export function AcademicAlert({ academic_alert, size }: Props) {
         }
       >
         <span>
-          <JournalText className="academic-alert" style={scaleTo(size)} />
+          <JournalText className="academic-alert" style={useScale()} />
         </span>
       </OverlayTrigger>
     );

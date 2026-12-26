@@ -1,3 +1,5 @@
+import 'server-only';
+
 import Example from './Example/Schema';
 
 export class Metadata {

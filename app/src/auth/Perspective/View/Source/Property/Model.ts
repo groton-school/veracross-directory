@@ -1,3 +1,5 @@
+import 'server-only';
+
 import type Schema from './Schema';
 
 export default class Property implements Schema {

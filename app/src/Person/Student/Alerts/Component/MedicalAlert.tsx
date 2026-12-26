@@ -1,18 +1,19 @@
 'use client';
 
-import { Scaleable, scaleTo } from '@/Format/Scaleable';
 import { JSX } from 'react';
 import { OverlayTrigger, Popover } from 'react-bootstrap';
 import { HeartPulseFill } from 'react-bootstrap-icons';
 
 import './styles.scss';
 
-type Props = Scaleable & {
+import { useScale } from '@/Format/Scale';
+
+type Props = {
   medical_alert?: string | null;
   allergies?: Promise<JSX.Element>;
 };
 
-export function MedicalAlert({ allergies, medical_alert, size }: Props) {
+export function MedicalAlert({ allergies, medical_alert }: Props) {
   if (medical_alert) {
     return (
       <OverlayTrigger
@@ -26,7 +27,7 @@ export function MedicalAlert({ allergies, medical_alert, size }: Props) {
         }
       >
         <span>
-          <HeartPulseFill className="medical-alert" style={scaleTo(size)} />
+          <HeartPulseFill className="medical-alert" style={useScale()} />
         </span>
       </OverlayTrigger>
     );

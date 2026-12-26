@@ -1,7 +1,9 @@
+import 'server-only';
+
 import type { Role } from '@/Person/Role';
 import type View from '../Schema';
 import { isView } from '../Schema';
-import Source from '../Source/Model';
+import Source from '../Source/Model.server';
 import Schema, { isComposition } from './Schema';
 
 export default class Composition implements Schema {

@@ -1,18 +1,29 @@
-import { Scaleable } from '@/Format/Scaleable';
-import { Stack } from 'react-bootstrap';
+import { useScale } from '@/Format/Scale';
+import { Identifier } from '@/lib/Identifier';
+import { useEffect, useState } from 'react';
+import { Spinner, Stack } from 'react-bootstrap';
+import { read } from '../Actions';
+import Schema from '../Schema';
 import { AcademicAlert } from './AcademicAlert';
 import { MedicalAlert } from './MedicalAlert';
 
-type Props = Scaleable & {
-  academic_alert?: string | null;
-  medical_alert?: string | null;
-};
+export default function Alerts({ id }: Identifier) {
+  const scale = useScale();
+  const [alerts, setAlerts] = useState<Schema | null | undefined>(undefined);
 
-export default function Alerts(props: Props) {
-  return (
-    <Stack direction="horizontal">
-      <AcademicAlert {...props} />
-      <MedicalAlert {...props} />
-    </Stack>
-  );
+  useEffect(() => {
+    read(id).then(setAlerts);
+  }, [id]);
+
+  if (alerts === undefined) {
+    return <Spinner style={scale} />;
+  } else if (alerts) {
+    return (
+      <Stack direction="horizontal">
+        <AcademicAlert {...alerts} />
+        <MedicalAlert {...alerts} />
+      </Stack>
+    );
+  }
+  return null;
 }

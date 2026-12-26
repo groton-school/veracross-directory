@@ -5,23 +5,19 @@ import { createContext, PropsWithChildren, useContext } from 'react';
 
 type AuthenticatedUser = { user: User };
 
-const authentication = createContext<AuthenticatedUser | null>(null);
+const session = createContext<AuthenticatedUser | null>(null);
 
 export function useSession() {
-  const session = useContext(authentication);
-  if (!session) {
+  const context = useContext(session);
+  if (!context) {
     throw new Error('useSession must be used within Session');
   }
-  return session;
+  return context;
 }
 
 export default function Session({
   user,
   children
 }: PropsWithChildren<AuthenticatedUser>) {
-  return (
-    <authentication.Provider value={{ user }}>
-      {children}
-    </authentication.Provider>
-  );
+  return <session.Provider value={{ user }}>{children}</session.Provider>;
 }

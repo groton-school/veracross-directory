@@ -1,6 +1,8 @@
+import 'server-only';
+
 import { Role } from '@/Person/Role';
 import Schema from './Schema';
-import Composition from './View/Composition/Model';
+import Composition from './View/Composition/Model.server';
 
 export default class Perspective implements Schema {
   #subjects: Partial<Record<Role, Composition>>;
