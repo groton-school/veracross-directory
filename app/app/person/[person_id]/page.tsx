@@ -1,5 +1,9 @@
+import Authorization from '@/auth/Loader';
+import Session from '@/auth/Session/Loader';
+import SessionSkeleton from '@/auth/Session/Skeleton';
 import Person from '@/Person/Loader';
-import { Impersonate } from '@delegated-token/authjs-veracross-impersonation/consumer/Impersonate';
+import PersonSkeleton from '@/Person/Skeleton';
+import { Suspense } from 'react';
 
 export const instant = false;
 
@@ -9,10 +13,14 @@ export default async function Page({
   const { person_id } = await params;
   const id = parseInt(person_id);
   return (
-    <Impersonate
-      roles={['current_families', 'current_program_families', 'faculty']}
-    >
-      <Person id={id} />
-    </Impersonate>
+    <Suspense fallback={<SessionSkeleton />}>
+      <Session>
+        <Authorization>
+          <Suspense fallback={<PersonSkeleton />}>
+            <Person id={id} />
+          </Suspense>
+        </Authorization>
+      </Session>
+    </Suspense>
   );
 }

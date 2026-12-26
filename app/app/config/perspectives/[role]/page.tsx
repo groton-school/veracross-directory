@@ -1,5 +1,7 @@
-import Perspective from '@/Perspective/Loader';
-import { Impersonate } from '@delegated-token/authjs-veracross-impersonation/consumer/Impersonate';
+import Perspective from '@/auth/Perspective/Loader';
+import PerspectiveSkeleton from '@/auth/Perspective/Skeleton';
+import Session from '@/auth/Session/Loader';
+import SessionSkeleton from '@/auth/Session/Skeleton';
 import { Suspense } from 'react';
 
 export const instant = false;
@@ -9,10 +11,12 @@ export default async function Page({
 }: PageProps<'/config/perspectives/[role]'>) {
   const { role } = await params;
   return (
-    <Impersonate role="faculty">
-      <Suspense>
-        <Perspective role={role} />
-      </Suspense>
-    </Impersonate>
+    <Suspense fallback={<SessionSkeleton />}>
+      <Session>
+        <Suspense fallback={<PerspectiveSkeleton />}>
+          <Perspective role={role} />
+        </Suspense>
+      </Session>
+    </Suspense>
   );
 }

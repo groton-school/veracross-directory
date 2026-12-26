@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { read } from './Actions/read';
+import { read } from './Actions';
 import Context from './Context';
 import Parent from './Parent/Component';
 import { isParent, isStaffFaculty, isStudent } from './Schema';

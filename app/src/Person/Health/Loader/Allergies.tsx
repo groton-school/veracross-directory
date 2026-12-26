@@ -1,5 +1,5 @@
 import { Identifier } from '@/lib/Identifier';
-import { read } from '../Actions/read';
+import { read } from '../Actions';
 import Component from '../Component/Allergies';
 
 export async function Allergies({ id }: Identifier) {

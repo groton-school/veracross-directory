@@ -1,4 +1,4 @@
-import { isNonempty } from '@/lib/Empty';
+import { isNonempty } from '@/lib/Veracross/Empty';
 import Health from '../Schema';
 
 type Props = { allergies: Health['allergies_symptoms'] };

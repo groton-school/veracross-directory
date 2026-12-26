@@ -1,6 +1,3 @@
-import { auth } from '@/auth';
-import Perspective from '@/Perspective/Context';
-import { impersonationSessionProvider } from '@delegated-token/authjs-veracross-impersonation/consumer/impersonationSessionProvider';
 import { Bootstrap } from '@groton/nextjs-bootstrap';
 import { PortalPage } from '@groton/nextjs-veracross-portal';
 import type { Metadata } from 'next';
@@ -10,15 +7,23 @@ export const metadata: Metadata = {
   description: 'School directories'
 };
 
-impersonationSessionProvider(auth);
-
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="stylesheet"
+          media="screen"
+          href={process.env.SCREEN_STYLES}
+        />
+        <link rel="stylesheet" media="all" href={process.env.ALL_STYLES} />
+      </head>
       <body>
-        <Perspective>
-          <PortalPage>{children}</PortalPage>
-        </Perspective>
+        <PortalPage
+          {...(JSON.parse(process.env.PORTAL || 'null') || undefined)}
+        >
+          {children}
+        </PortalPage>
         <Bootstrap />
       </body>
     </html>

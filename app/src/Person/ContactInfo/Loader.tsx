@@ -1,6 +1,6 @@
 import { Debug } from '@/Format/Debug';
 import { Identifier } from '@/lib/Identifier';
-import { read } from './Actions/read';
+import { read } from './Actions';
 import Component from './Component';
 
 export default async function ContactInfo({ id }: Identifier) {

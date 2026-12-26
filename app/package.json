@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@battis/lazy-firestore": "^1.6.1",
-    "@delegated-token/authjs-veracross-impersonation": "catalog:prod",
     "@delegated-token/veracross": "catalog:prod",
     "@google-cloud/firestore": "^9.4.1",
     "@groton/authjs-default-signin": "^1.0.0",

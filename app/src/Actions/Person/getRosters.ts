@@ -1,6 +1,6 @@
 'use server';
 
-import { currentYear } from '@/lib/currentYear';
+import { currentYear } from '@/lib/Veracross/currentYear';
 import { Veracross } from '@delegated-token/veracross';
 
 export async function getRosters(person_id: number) {
