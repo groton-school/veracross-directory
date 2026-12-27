@@ -1,8 +1,9 @@
 'use client';
 
 import { useScale } from '@/Format/Scale';
-import { OverlayTrigger, Popover } from 'react-bootstrap';
 import { JournalText } from 'react-bootstrap-icons';
+import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
+import Popover from 'react-bootstrap/Popover';
 
 import './styles.scss';
 

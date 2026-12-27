@@ -4,8 +4,8 @@ import { DebounceDelayInMilliseconds } from '@/lib/Settings';
 import debounce from 'debounce';
 import { useEffect, useRef } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
-import { update } from '../Actions';
-import type Source from '../Schema';
+import { update } from '../../Actions';
+import type Source from '../../Schema';
 import { getDirtyValues } from './DirtyValues';
 
 type Options = {

@@ -1,18 +1,16 @@
 'use client';
 
-import { Suspense, useContext } from 'react';
-import {
-  Accordion,
-  AccordionContext,
-  FloatingLabel,
-  Form
-} from 'react-bootstrap';
+import { useContext } from 'react';
+import Accordion from 'react-bootstrap/Accordion';
+import AccordionContext from 'react-bootstrap/AccordionContext';
+import FloatingLabel from 'react-bootstrap/FloatingLabel';
+import Form from 'react-bootstrap/Form';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useExample } from '../Example/Hook';
 import Property from '../Property/Component';
 import { useDefaultProperties } from '../Property/Hook';
-import Schema from '../Schema';
-import { useAutoSave } from './AutoSave';
+import type Schema from '../Schema';
+import { useAutoSave } from './Hook/AutoSave';
 import { Label } from './Label';
 
 type Props = { viewId: string; source: Schema };

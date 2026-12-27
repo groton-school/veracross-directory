@@ -1,10 +1,9 @@
 'use client';
 
-import View from '@/auth/Perspective/View/Composition/Context';
 import { Identifier } from '@/lib/Identifier';
 import { notFound } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Spinner } from 'react-bootstrap';
+import Spinner from 'react-bootstrap/Spinner';
 import { read } from './Actions';
 import Context from './Context';
 import Parent from './Parent/Component';
@@ -30,11 +29,7 @@ export default function Person({ id }: Identifier) {
       <Parent />
     ) : null;
     if (component) {
-      return (
-        <Context person={person}>
-          <View>{component}</View>
-        </Context>
-      );
+      return <Context person={person}>{component}</Context>;
     }
     throw new Error('Person has no viewable roles', { cause: person });
   }

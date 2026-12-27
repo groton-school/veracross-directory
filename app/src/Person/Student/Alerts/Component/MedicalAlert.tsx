@@ -1,8 +1,9 @@
 'use client';
 
 import { JSX } from 'react';
-import { OverlayTrigger, Popover } from 'react-bootstrap';
 import { HeartPulseFill } from 'react-bootstrap-icons';
+import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
+import Popover from 'react-bootstrap/Popover';
 
 import './styles.scss';
 

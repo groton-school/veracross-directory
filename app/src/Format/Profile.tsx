@@ -7,7 +7,7 @@ import NamePronunciation from '@/Person/NamePronunciation/Component';
 import Photo from '@/Person/Photo/Component';
 import { XProp } from '@/Person/Schema/XProp';
 import { JSX, PropsWithChildren } from 'react';
-import { Stack } from 'react-bootstrap';
+import Stack from 'react-bootstrap/Stack';
 
 type Props = Identifier & {
   alerts?: JSX.Element;

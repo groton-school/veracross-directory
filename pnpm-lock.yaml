@@ -271,9 +271,6 @@ importers:
       '@groton/authjs-veracross-provider':
         specifier: ^1.1.1
         version: 1.1.1(@auth/core@0.41.3)(typescript@6.0.3)
-      '@groton/nextjs-bootstrap':
-        specifier: ^1.0.1
-        version: 1.0.1(bootstrap-icons@1.13.2)(bootstrap@5.3.9(@popperjs/core@2.11.8))(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@groton/nextjs-veracross-portal':
         specifier: ^0.0.0
         version: 0.0.0(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -712,15 +709,6 @@ packages:
     resolution: {integrity: sha512-5fn8Gbpti5QD78E4y+mJJ5FON12sqqj/gG/1N8bnWshigcQ/xOrlhWTh8R100GETxazs57iCl2edvjpIcVpr3w==}
     peerDependencies:
       '@auth/core': ^0.41.3
-
-  '@groton/nextjs-bootstrap@1.0.1':
-    resolution: {integrity: sha512-R0bN4U5P/TZeFllmV9leyR/+Nr5HWfa+N7gaD+giI37fJy9rUNISvRH663/sZqMbe2NHLXeRnlVVQhnJThAsbQ==}
-    peerDependencies:
-      bootstrap: ^5.3.9
-      bootstrap-icons: ^1.13.2
-      next: 16.x
-      react: 19.x
-      react-dom: 19.x
 
   '@groton/nextjs-veracross-portal@0.0.0':
     resolution: {integrity: sha512-ebkoSQJlA+Ni1duCdffrW3bH0jE8MB6boJCF186a/cMcM+01ToiNYKpbsWe2ISC7VmUQAd87plUehSzGaxYJWA==}
@@ -6094,14 +6082,6 @@ snapshots:
       change-case: 5.4.4
     transitivePeerDependencies:
       - typescript
-
-  '@groton/nextjs-bootstrap@1.0.1(bootstrap-icons@1.13.2)(bootstrap@5.3.9(@popperjs/core@2.11.8))(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      bootstrap: 5.3.9(@popperjs/core@2.11.8)
-      bootstrap-icons: 1.13.2
-      next: 16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@groton/nextjs-veracross-portal@0.0.0(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:

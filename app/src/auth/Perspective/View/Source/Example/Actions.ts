@@ -1,7 +1,7 @@
 'use server';
 
 import { map } from '../map.server';
-import Source from '../Schema';
+import type Source from '../Schema';
 
 export async function read({ name, exampleId }: Omit<Source, 'properties'>) {
   if (exampleId) {

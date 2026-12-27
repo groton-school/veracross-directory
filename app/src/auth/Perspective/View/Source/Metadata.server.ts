@@ -1,6 +1,6 @@
 import 'server-only';
 
-import Example from './Example/Schema';
+import type Example from './Example/Schema';
 
 export class Metadata {
   public constructor(

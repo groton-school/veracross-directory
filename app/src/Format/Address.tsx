@@ -1,4 +1,4 @@
-import { Stack } from 'react-bootstrap';
+import Stack from 'react-bootstrap/Stack';
 
 export interface Props {
   lines: (string | null)[];

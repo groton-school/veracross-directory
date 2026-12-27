@@ -6,7 +6,7 @@ import { usePerson } from '@/Person/Context';
 import { XProp } from '@/Person/Schema/XProp';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { Spinner } from 'react-bootstrap';
+import Spinner from 'react-bootstrap/Spinner';
 import { read } from '../Actions';
 import Schema from '../Schema';
 import icon from './noun-ear-1616239.svg';

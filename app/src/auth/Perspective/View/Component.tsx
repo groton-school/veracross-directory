@@ -1,6 +1,5 @@
-'use client';
-
-import { Accordion, Card } from 'react-bootstrap';
+import Accordion from 'react-bootstrap/Accordion';
+import Card from 'react-bootstrap/Card';
 import type Schema from './Schema';
 import Source from './Source/Component';
 

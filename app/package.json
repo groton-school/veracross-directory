@@ -18,7 +18,6 @@
     "@groton/authjs-default-signin": "^1.0.0",
     "@groton/authjs-firestore-adapter": "^1.2.0",
     "@groton/authjs-veracross-provider": "^1.1.1",
-    "@groton/nextjs-bootstrap": "^1.0.1",
     "@groton/nextjs-veracross-portal": "^0.0.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",

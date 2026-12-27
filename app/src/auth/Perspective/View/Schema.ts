@@ -1,6 +1,5 @@
-import { schema as roleSchema } from '@/Person/Role';
-import z from 'zod';
-import { schema as sourceSchema } from './Source/Schema';
+import type Role from '@/Person/Role';
+import type Source from './Source/Schema';
 
 /*
  * TODO implement relationship-based perspective modifiers
@@ -14,18 +13,14 @@ import { schema as sourceSchema } from './Source/Schema';
  *   e.g. Faculty:Student+Advisor or Faculty:Parent+Dormhead
  */
 
-const schema = z.object({
-  id: z.string().nonempty(),
-  viewer: roleSchema,
-  subject: roleSchema,
-  sources: z.record(z.string(), sourceSchema)
-});
+/*
+ * TODO implement profile code (or similar) modifiers
+ *   Discuss exact structure with DE and MO
+ */
 
-/** A View is a Viewer:Subject ACL list */
-type View = z.infer<typeof schema>;
-
-export function isView(value: unknown): value is View {
-  return schema.safeParse(value).success;
+export default interface View {
+  id: string;
+  viewer: Role;
+  subject: Role;
+  sources: Record<Source['name'], Source>;
 }
-
-export { type View as default };

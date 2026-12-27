@@ -3,7 +3,8 @@ import { Labeled } from '@/Format/Labeled';
 import { Phone } from '@/Format/Phone';
 import { Identifier } from '@/lib/Identifier';
 import { useEffect, useState } from 'react';
-import { Spinner, Stack } from 'react-bootstrap';
+import Spinner from 'react-bootstrap/Spinner';
+import Stack from 'react-bootstrap/Stack';
 import { read } from './Actions';
 import type Schema from './Schema';
 

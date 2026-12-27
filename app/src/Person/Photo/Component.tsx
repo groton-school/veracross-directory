@@ -3,7 +3,8 @@
 import { useScale } from '@/Format/Scale';
 import { Identifier } from '@/lib/Identifier';
 import { useEffect, useState } from 'react';
-import { Image, Spinner } from 'react-bootstrap';
+import Image from 'react-bootstrap/Image';
+import Spinner from 'react-bootstrap/Spinner';
 import { usePerson } from '../Context';
 import { XProp } from '../Schema/XProp';
 import { read } from './Actions';

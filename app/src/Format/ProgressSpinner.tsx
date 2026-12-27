@@ -1,4 +1,4 @@
-import { ProgressBar } from 'react-bootstrap';
+import ProgressBar from 'react-bootstrap/ProgressBar';
 
 type Props = { message?: string };
 
