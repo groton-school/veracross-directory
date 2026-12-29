@@ -1,4 +1,4 @@
-import type { read } from './Actions';
+import { read } from './Actions';
 
 type Alerts = NonNullable<Awaited<ReturnType<typeof read>>>;
 

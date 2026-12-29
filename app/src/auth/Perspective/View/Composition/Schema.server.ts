@@ -7,5 +7,5 @@ export default interface Composition {
   ids: string[];
   viewers: Role[];
   subjects: Role[];
-  sources: Record<Source['name'], Source>;
+  sources: Record<string, Source>;
 }

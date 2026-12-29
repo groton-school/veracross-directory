@@ -2,13 +2,13 @@ import 'server-only';
 
 import { apply } from '@/auth/Perspective/Actions/apply.server';
 import * as Perspective from '@/auth/Perspective/Actions/current.server';
-import { MinimalPerson } from '@/auth/Perspective/Schema.server';
 import { cache } from 'react';
+import { Subject } from '../Subject.server';
 
-async function _current(person: MinimalPerson) {
+async function _current(subject: Subject) {
   const perspective = await Perspective.current();
   if (perspective) {
-    return apply(perspective, person);
+    return apply(perspective, subject);
   }
   return null;
 }

@@ -1,18 +1,18 @@
 import 'server-only';
 
 import type Perspective from '@/auth/Perspective/Schema.server';
-import { MinimalPerson } from '@/auth/Perspective/Schema.server';
 import { isRole } from '@/Person/Role';
 import { XProp } from '@/Person/Schema/XProp';
 import { cache } from 'react';
 import * as Composition from '../View/Composition/Actions/merge.server';
 import type Schema from '../View/Composition/Schema.server';
+import { Subject } from '../View/Subject.server';
 
 function _apply(
   perspective: Perspective,
-  person: MinimalPerson
+  subject: Subject
 ): Schema | undefined {
-  return person[XProp.Roles]
+  return subject[XProp.Roles]
     .map((role) => role.role_id.description)
     .filter((role) => isRole(role))
     .map((role) => perspective.subjects[role])

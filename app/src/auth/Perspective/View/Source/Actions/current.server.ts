@@ -1,11 +1,15 @@
 import 'server-only';
 
-import { MinimalPerson } from '@/auth/Perspective/Schema.server';
 import * as View from '@/auth/Perspective/View/Actions/current.server';
+import { Subject } from '@/auth/Perspective/View/Subject.server';
 import { cache } from 'react';
+import Source from '../Schema';
 
-async function _current(name: string, person: MinimalPerson) {
-  const view = await View.current(person);
+async function _current(
+  name: string,
+  subject: Subject
+): Promise<Source | null> {
+  const view = await View.current(subject);
   if (view) {
     return view.sources[name];
   }

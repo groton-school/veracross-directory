@@ -2,19 +2,20 @@
 
 import { apply as applyPerspective } from '@/auth/Perspective/Actions/apply.server';
 import { current as currentPerspective } from '@/auth/Perspective/Actions/current.server';
-import type { MinimalPerson } from '@/auth/Perspective/Schema.server';
-import { Provider, Veracross } from '@delegated-token/veracross';
+import { boundRead } from '@/auth/Perspective/View/Source/Actions/boundRead.server';
+import type { Subject } from '@/auth/Perspective/View/Subject.server';
+import { Veracross } from '@delegated-token/veracross';
 import { cache } from 'react';
-import { Parent } from './Parent/meta.server';
+import parent from './Parent/binding.server';
 import { XProp } from './Schema/XProp';
-import { StaffFaculty } from './StaffFaculty/meta.server';
-import { Student } from './Student/meta.server';
+import staffFaculty from './StaffFaculty/binding.server';
+import student from './Student/binding.server';
 
-const meta = {
-  Student: Student,
-  Parent: Parent,
-  Faculty: StaffFaculty,
-  Staff: StaffFaculty
+const binding = {
+  Student: (subject: Subject) => boundRead(student, subject),
+  Parent: (subject: Subject) => boundRead(parent, subject),
+  Faculty: (subject: Subject) => boundRead(staffFaculty, subject),
+  Staff: (subject: Subject) => boundRead(staffFaculty, subject)
 };
 
 export async function _read(id: number) {
@@ -25,19 +26,19 @@ export async function _read(id: number) {
         query: { person_id: id },
         header: { 'X-API-Value-Lists': 'include' }
       });
-      const person: MinimalPerson = { id, [XProp.Roles]: roles };
-      const view = applyPerspective(perspective, person);
+      const subject: Subject = { id, [XProp.Roles]: roles };
+      const view = applyPerspective(perspective, subject);
       if (view) {
         const data = (
           await Promise.all(
-            view.subjects.map(async (subject) => {
-              return await meta[subject].read(person);
+            view.subjects.map(async (role) => {
+              return await binding[role](subject);
             })
           )
         )
           .filter((data) => !!data)
           .reduce(extend);
-        return { ...data, ...person };
+        return { ...data, ...subject };
       }
     }
   } catch (cause) {

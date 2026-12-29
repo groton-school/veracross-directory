@@ -1,8 +1,8 @@
 'use client';
 
-import type Source from '@/auth/Perspective/View/Source/Schema';
 import { useCallback, useEffect, useState } from 'react';
 import type { UseFormGetValues } from 'react-hook-form';
+import type Source from '../Schema';
 import { read } from './Actions';
 import type Example from './Schema';
 

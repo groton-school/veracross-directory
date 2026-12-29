@@ -1,4 +1,4 @@
-import type { read } from './Actions';
+import { read } from './Actions';
 
 type Photo = NonNullable<Awaited<ReturnType<typeof read>>>;
 
