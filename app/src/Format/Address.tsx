@@ -1,15 +1,15 @@
 import Stack from 'react-bootstrap/Stack';
 
 export interface Props {
-  lines: (string | null)[];
-  city: string | null;
-  state_or_province: string | null;
-  zip: string | null;
-  country: string | null;
+  lines?: (string | null | undefined)[];
+  city?: string | null;
+  state_or_province?: string | null;
+  zip?: string | null;
+  country?: string | null;
 }
 
 export function Address({
-  lines,
+  lines = [],
   city,
   state_or_province,
   zip,

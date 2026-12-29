@@ -1,15 +1,24 @@
 'use server';
 
+import { MinimalPerson } from '@/auth/Perspective/Schema.server';
+import { apply } from '@/auth/Perspective/View/Source/Actions/apply.server';
+import { current } from '@/auth/Perspective/View/Source/Actions/current.server';
 import { Veracross } from '@delegated-token/veracross';
-import Alerts from './Schema';
+import { Alerts } from './meta.server';
 
-export async function read(person_id: number): Promise<Alerts | undefined> {
-  const response = await Veracross.Data.Academics.StudentAlerts.read({
-    person_id
-  });
-  if (response) {
-    const { general_alert: _g, family_alert: _f, ...alerts } = response;
-    return alerts;
+export async function read(person: MinimalPerson) {
+  try {
+    const source = await current(Alerts.name, person);
+    if (source) {
+      return apply(
+        source,
+        await Veracross.Data.Academics.StudentAlerts.read({
+          person_id: person.id
+        })
+      );
+    }
+    return null;
+  } catch (cause) {
+    throw new Error(`Error reading ${Alerts.label}`, { cause });
   }
-  return undefined;
 }

@@ -1,8 +1,5 @@
-import { Veracross } from '@delegated-token/veracross';
+import type { read } from './Actions';
 
-type Alerts = Omit<
-  Veracross.Data.Academics.StudentAlerts.StudentAlert,
-  'general_alert' | 'family_alert'
->;
+type Alerts = NonNullable<Awaited<ReturnType<typeof read>>>;
 
 export { type Alerts as default };

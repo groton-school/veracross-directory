@@ -1,15 +1,16 @@
 'use client';
 
+import { Profile } from '@/Format/Profile';
 import { Identifier } from '@/lib/Identifier';
 import { notFound } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
 import { read } from './Actions';
+import ContactInfo from './ContactInfo/Component';
 import Context from './Context';
-import Parent from './Parent/Component';
-import Schema, { isParent, isStaffFaculty, isStudent } from './Schema';
-import StaffFaculty from './StaffFaculty/Component';
-import Student from './Student/Component';
+import Household from './Household/Component';
+import Schema from './Schema';
+import Alerts from './Student/Alerts/Component';
 
 export default function Person({ id }: Identifier) {
   const [person, setPerson] = useState<Schema | null | undefined>(undefined);
@@ -21,17 +22,15 @@ export default function Person({ id }: Identifier) {
   if (person === undefined) {
     return <Spinner />;
   } else if (person) {
-    const component = isStudent(person) ? (
-      <Student />
-    ) : isStaffFaculty(person) ? (
-      <StaffFaculty />
-    ) : isParent(person) ? (
-      <Parent />
-    ) : null;
-    if (component) {
-      return <Context person={person}>{component}</Context>;
-    }
-    throw new Error('Person has no viewable roles', { cause: person });
+    return (
+      <Context person={person}>
+        <Profile alerts={<Alerts />}>
+          <ContactInfo />
+          <Household />
+        </Profile>
+      </Context>
+    );
+  } else {
+    notFound();
   }
-  notFound();
 }

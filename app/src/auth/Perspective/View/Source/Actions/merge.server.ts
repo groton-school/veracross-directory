@@ -13,7 +13,9 @@ export function merge(a: Source, b?: Source) {
       });
     }
     Object.entries(properties).forEach(([name, property]) => {
-      a.properties[name] = Property.merge(property, a.properties[name]);
+      a.properties[name] = property
+        ? Property.merge(property, a.properties[name])
+        : a.properties[name];
     });
   }
   return a;

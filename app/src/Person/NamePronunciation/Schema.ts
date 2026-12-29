@@ -1,4 +1,5 @@
-import type { ArrayElement } from '@battis/typescript-tricks';
-import type { Veracross } from '@delegated-token/veracross';
+import type { read } from './Actions';
 
-export default interface NamePronunciation extends ArrayElement<Veracross.Data.PersonReferenceNumber.ListPersonReferenceNumberCollection> {}
+type NamePronunciation = NonNullable<Awaited<ReturnType<typeof read>>>;
+
+export { type NamePronunciation as default };

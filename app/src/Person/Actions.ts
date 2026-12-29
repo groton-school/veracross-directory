@@ -1,40 +1,63 @@
 'use server';
 
-import { Veracross } from '@delegated-token/veracross';
-import { read as readParent } from './Parent/Actions';
-import Parent from './Parent/Schema';
-import Person from './Schema';
-import { isPerson } from './Schema/Person';
+import { apply as applyPerspective } from '@/auth/Perspective/Actions/apply.server';
+import { current as currentPerspective } from '@/auth/Perspective/Actions/current.server';
+import type { MinimalPerson } from '@/auth/Perspective/Schema.server';
+import { Provider, Veracross } from '@delegated-token/veracross';
+import { cache } from 'react';
+import { Parent } from './Parent/meta.server';
 import { XProp } from './Schema/XProp';
-import { read as readStaffFaculty } from './StaffFaculty/Actions';
-import StaffFaculty from './StaffFaculty/Schema';
-import { read as readStudent } from './Student/Actions';
-import Student from './Student/Schema';
+import { StaffFaculty } from './StaffFaculty/meta.server';
+import { Student } from './Student/meta.server';
 
-export async function read(id: number): Promise<Person | undefined> {
-  const roles = await Veracross.Data.PersonRoles.list({
-    query: { person_id: id },
-    header: { 'X-API-Value-Lists': 'include' }
-  });
-  const person: Student | Parent | StaffFaculty | {} = { [XProp.Roles]: roles };
-  await Promise.allSettled(
-    roles.map(async ({ role_id: { description } }) => {
-      switch (description) {
-        case 'Student':
-          Object.assign(person, await readStudent(id));
-          break;
-        case 'Parent':
-          Object.assign(person, await readParent(id));
-          break;
-        case 'Faculty':
-        case 'Staff':
-          Object.assign(person, await readStaffFaculty(id));
-          break;
+const meta = {
+  Student: Student,
+  Parent: Parent,
+  Faculty: StaffFaculty,
+  Staff: StaffFaculty
+};
+
+export async function _read(id: number) {
+  try {
+    const perspective = await currentPerspective();
+    if (perspective) {
+      const roles = await Veracross.Data.PersonRoles.list({
+        query: { person_id: id },
+        header: { 'X-API-Value-Lists': 'include' }
+      });
+      const person: MinimalPerson = { id, [XProp.Roles]: roles };
+      const view = applyPerspective(perspective, person);
+      if (view) {
+        const data = (
+          await Promise.all(
+            view.subjects.map(async (subject) => {
+              return await meta[subject].read(person);
+            })
+          )
+        )
+          .filter((data) => !!data)
+          .reduce(extend);
+        return { ...data, ...person };
       }
-    })
-  );
-  if (isPerson(person)) {
-    return person;
+    }
+  } catch (cause) {
+    throw new Error(`Error reading person`, { cause });
   }
-  return undefined;
+  return null;
 }
+
+function extend<B extends {}, E extends {}>(
+  base: B,
+  extension: E
+): B & Partial<Omit<E, 'id'>> {
+  return Object.assign(
+    base,
+    Object.fromEntries(
+      Object.entries(extension).filter(
+        ([name, value]) => name !== 'id' && !!value
+      )
+    )
+  );
+}
+
+export const read = cache(_read);

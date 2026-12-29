@@ -3,13 +3,13 @@ import Col from 'react-bootstrap/Col';
 import Row from 'react-bootstrap/Row';
 
 interface Props extends PropsWithChildren {
-  label: string;
-  visible?: boolean;
+  label?: string;
+  visible?: boolean | { value: unknown } | null;
   gap?: number;
 }
 
-export function Labeled({ visible = true, gap = 2, label, children }: Props) {
-  if (visible) {
+export function Label({ visible = true, gap = 2, label, children }: Props) {
+  if (!!visible && (visible === true || !!visible.value)) {
     return (
       <Row className="align-items-start" gap={gap}>
         <Col md={2} className="ms-auto">

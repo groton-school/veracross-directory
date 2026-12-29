@@ -54,6 +54,7 @@ export default function Perspective({ viewer }: Props) {
         </Tab.Container>
       </>
     );
+  } else {
+    notFound();
   }
-  notFound();
 }

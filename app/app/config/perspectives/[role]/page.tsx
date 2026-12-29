@@ -10,6 +10,7 @@ export default async function Page({
   const { role } = await params;
   if (isRole(role)) {
     return <Perspective viewer={role} />;
+  } else {
+    notFound();
   }
-  notFound();
 }

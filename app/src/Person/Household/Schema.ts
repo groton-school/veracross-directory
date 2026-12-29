@@ -1,4 +1,5 @@
-import type { Veracross } from '@delegated-token/veracross';
+import type { read } from './Actions';
 
-export default interface Household
-  extends Veracross.Data.Households.ReadHouseholdExpanded {}
+type Household = NonNullable<Awaited<ReturnType<typeof read>>>;
+
+export { type Household as default };

@@ -1,5 +1,5 @@
 interface Props {
-  phone: string | null;
+  phone?: string | null;
 }
 
 export function Phone({ phone }: Props) {

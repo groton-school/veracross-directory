@@ -1,4 +1,5 @@
-import { Veracross } from '@delegated-token/veracross';
+import type { read } from './Actions';
 
-export default interface ContactInfo
-  extends Veracross.Data.ContactInfo.ReadContactInfoExpanded {}
+type ContactInfo = NonNullable<Awaited<ReturnType<typeof read>>>;
+
+export { type ContactInfo as default };

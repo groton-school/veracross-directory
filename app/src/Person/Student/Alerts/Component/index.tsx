@@ -1,5 +1,5 @@
 import { useScale } from '@/Format/Scale';
-import { Identifier } from '@/lib/Identifier';
+import { usePerson } from '@/Person/Context';
 import { useEffect, useState } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
 import Stack from 'react-bootstrap/Stack';
@@ -8,13 +8,14 @@ import Schema from '../Schema';
 import { AcademicAlert } from './AcademicAlert';
 import { MedicalAlert } from './MedicalAlert';
 
-export default function Alerts({ id }: Identifier) {
+export default function Alerts() {
   const scale = useScale();
   const [alerts, setAlerts] = useState<Schema | null | undefined>(undefined);
+  const { person } = usePerson();
 
   useEffect(() => {
-    read(id).then(setAlerts);
-  }, [id]);
+    read(person).then(setAlerts);
+  }, [person]);
 
   if (alerts === undefined) {
     return <Spinner style={scale} />;

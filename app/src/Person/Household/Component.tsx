@@ -1,56 +1,57 @@
 import { Address, Props as AddressProps } from '@/Format/Address';
-import { Labeled } from '@/Format/Labeled';
+import { Label } from '@/Format/Label';
 import { Phone } from '@/Format/Phone';
-import { Identifier } from '@/lib/Identifier';
 import { useEffect, useState } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
 import Stack from 'react-bootstrap/Stack';
+import { usePerson } from '../Context';
 import { read } from './Actions';
 import type Schema from './Schema';
 
 type Prefix = 'primary_address' | 'secondary_address_1' | 'secondary_address_2';
 
-export default function Household({ id }: Identifier) {
+export default function Household() {
   const [household, setHousehold] = useState<Schema | null | undefined>(
     undefined
   );
+  const { person } = usePerson();
 
   useEffect(() => {
-    read(id).then(setHousehold);
-  }, [id]);
+    read(person).then(setHousehold);
+  }, [person]);
 
   if (household === undefined) {
     return <Spinner />;
   } else if (household) {
     return (
       <Stack direction="vertical" gap={2}>
-        <Labeled
+        <Label
           visible={!!anyFields(household, 'primary_address')}
           label="Primary"
         >
           <Stack direction="vertical" gap={2}>
             <Address {...prefixGroup(household, 'primary_address')} />
-            <Phone phone={household.primary_address_phone} />
+            <Phone phone={household.primary_address_phone?.value} />
           </Stack>
-        </Labeled>
-        <Labeled
+        </Label>
+        <Label
           visible={!!anyFields(household, 'secondary_address_1')}
           label="Secondary 1"
         >
           <Stack direction="vertical" gap={2}>
             <Address {...prefixGroup(household, 'secondary_address_1')} />
-            <Phone phone={household.secondary_address_1_phone} />
+            <Phone phone={household.secondary_address_1_phone?.value} />
           </Stack>
-        </Labeled>
-        <Labeled
+        </Label>
+        <Label
           visible={!!anyFields(household, 'secondary_address_2')}
           label="Secondary 2"
         >
           <Stack direction="vertical" gap={2}>
             <Address {...prefixGroup(household, 'secondary_address_2')} />
-            <Phone phone={household.secondary_address_2_phone} />
+            <Phone phone={household.secondary_address_2_phone?.value} />
           </Stack>
-        </Labeled>
+        </Label>
       </Stack>
     );
   }
@@ -58,21 +59,29 @@ export default function Household({ id }: Identifier) {
 }
 
 function anyFields(household: Schema, prefix: Prefix) {
-  return (Object.keys(household) as (keyof Schema)[])
-    .filter((key) => key.startsWith(prefix))
-    .reduce((exists, key) => exists || !!household[key], false);
+  return (
+    !!household &&
+    Object.keys(household)
+      .filter((key) => key.startsWith(prefix))
+      .reduce(
+        (exists, key) => exists || !!household[key as keyof Schema],
+        false
+      )
+  );
 }
 
 function prefixGroup(household: Schema, prefix: Prefix): AddressProps {
-  return {
-    lines: [
-      household[`${prefix}_line_1`],
-      household[`${prefix}_line_2`],
-      household[`${prefix}_line_3`]
-    ],
-    city: household[`${prefix}_city`],
-    state_or_province: household[`${prefix}_state_or_province`],
-    zip: household[`${prefix}_zip`],
-    country: household[`${prefix}_country`].description
-  };
+  return !!household
+    ? {
+        lines: [
+          household[`${prefix}_line_1`]?.value,
+          household[`${prefix}_line_2`]?.value,
+          household[`${prefix}_line_3`]?.value
+        ],
+        city: household[`${prefix}_city`]?.value,
+        state_or_province: household[`${prefix}_state_or_province`]?.value,
+        zip: household[`${prefix}_zip`]?.value,
+        country: household[`${prefix}_country`]?.value.description
+      }
+    : {};
 }

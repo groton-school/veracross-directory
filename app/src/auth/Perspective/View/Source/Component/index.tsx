@@ -53,19 +53,21 @@ export default function Source({ viewId, source }: Props) {
               </FloatingLabel>
             </Form.Group>
             {Object.entries(source.properties)
-              .filter(([name]) => !Object.keys(example || {}).includes(name))
+              .filter(
+                ([name, property]) =>
+                  !Object.keys(example || {}).includes(name) && property
+              )
               .map(([name, property]) => (
-                <Property key={name} property={property} unmatched />
+                <Property key={name} property={property!} unmatched />
               ))}
-            {example
-              ? Object.entries(example).map(([name, example]) => (
-                  <Property
-                    key={name}
-                    property={source.properties[name] || { name }}
-                    example={example}
-                  />
-                ))
-              : null}
+            {example &&
+              Object.entries(example).map(([name, example]) => (
+                <Property
+                  key={name}
+                  property={source.properties[name] || { name }}
+                  example={example}
+                />
+              ))}
           </Accordion.Body>
         </Accordion.Item>
       </Form>

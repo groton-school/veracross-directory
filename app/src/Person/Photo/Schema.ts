@@ -1,4 +1,5 @@
-import { ArrayElement } from '@battis/typescript-tricks';
-import { Veracross } from '@delegated-token/veracross';
+import type { read } from './Actions';
 
-export default interface Photo extends ArrayElement<Veracross.Data.PersonPhotos.ListPersonPhotoCollection> {}
+type Photo = NonNullable<Awaited<ReturnType<typeof read>>>;
+
+export { type Photo as default };

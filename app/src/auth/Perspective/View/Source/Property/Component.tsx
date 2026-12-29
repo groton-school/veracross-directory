@@ -1,7 +1,7 @@
 'use client';
 
 import { RawJSON } from '@/Format/RawJSON';
-import { isEmpty } from '@/lib/Veracross/Empty';
+import { isNonempty } from '@/lib/Veracross/Empty';
 import { isExpanded } from '@/lib/Veracross/Expanded';
 import { isPersonRef } from '@/lib/Veracross/PersonRef';
 import Col from 'react-bootstrap/Col';
@@ -47,7 +47,7 @@ export default function Property({
           </InputGroup>
         </Col>
         <Col sm={7} className="mt-2">
-          {isEmpty(value) ? null : <RawJSON json={value} />}
+          {isNonempty(value) && <RawJSON json={value} />}
         </Col>
       </Row>
     </Form.Group>

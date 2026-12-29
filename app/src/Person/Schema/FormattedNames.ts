@@ -1,26 +1,29 @@
 import { isNonempty } from '@/lib/Veracross/Empty';
-import { VCPerson } from './Person';
+import { Veracross } from '@delegated-token/veracross';
 import { XProp } from './XProp';
 
-export interface FormattedNames {
+export type FormattedNames = {
   [XProp.NickName]: string;
   [XProp.FormalName]: string;
   [XProp.InformalName]: string;
-}
+};
 
 const UseTemplate = '...';
 type Format = XProp.NickName | XProp.FormalName | XProp.InformalName;
-type Token =
-  typeof UseTemplate | keyof VCPerson | XProp.NickName | string | null;
+type Token = typeof UseTemplate | XProp.NickName | string | null;
 
-export function formatNames<T extends VCPerson>(
+export function formatNames<
+  T extends
+    | Veracross.Data.Students.ReadStudentExpanded
+    | Veracross.Data.Parents.ReadParentExpanded
+    | Veracross.Data.StaffFaculty.ReadStaffFacultyExpanded
+>(
   person: T | undefined,
   options: Partial<Record<Format, Token[]>> = {}
-): (T & FormattedNames) | undefined {
+): (T & FormattedNames) | null {
   if (person === undefined) {
-    return undefined;
+    return null;
   }
-
   const template: Record<Format, Token[]> = {
     [XProp.NickName]: [person.preferred_name || person.first_name],
     [XProp.InformalName]: [XProp.NickName, person.last_name],
@@ -29,7 +32,10 @@ export function formatNames<T extends VCPerson>(
       person.first_name,
       person.preferred_name ? `“${person.preferred_name}”` : null,
       person.last_name,
-      person.name_suffix.description
+      person.name_suffix.description,
+      'graduation_year' in person && person.graduation_year
+        ? `‘${person.graduation_year % 100}`
+        : null
     ]
   };
 
@@ -49,7 +55,7 @@ export function formatNames<T extends VCPerson>(
       Object.assign(person, {
         [key]: format
           .map((token) =>
-            !!token && token in person ? person[token as keyof VCPerson] : token
+            !!token && token in person ? person[token as keyof T] : token
           )
           .filter(isNonempty)
           .join(' ')
@@ -64,5 +70,5 @@ export function formatNames<T extends VCPerson>(
 
   Object.keys(template).forEach((key) => parse(key as Format));
 
-  return person as T & FormattedNames;
+  return person as FormattedNames & T;
 }
