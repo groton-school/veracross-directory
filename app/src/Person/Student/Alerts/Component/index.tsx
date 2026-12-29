@@ -1,17 +1,18 @@
 import { useScale } from '@/Format/Scale';
-import { usePerson } from '@/Person/Context';
+import type { PropsWithPerson } from '@/Person/Schema';
 import { useEffect, useState } from 'react';
+import { HeartPulseFill, JournalText } from 'react-bootstrap-icons';
 import Spinner from 'react-bootstrap/Spinner';
 import Stack from 'react-bootstrap/Stack';
 import { read } from '../Actions';
-import Schema from '../Schema';
-import { AcademicAlert } from './AcademicAlert';
-import { MedicalAlert } from './MedicalAlert';
+import type Schema from '../Schema';
+import { Alert } from './Alert';
 
-export default function Alerts() {
+import './styles.scss';
+
+export default function Alerts({ person }: PropsWithPerson) {
   const scale = useScale();
   const [alerts, setAlerts] = useState<Schema | null | undefined>(undefined);
-  const { person } = usePerson();
 
   useEffect(() => {
     read(person).then(setAlerts);
@@ -22,8 +23,14 @@ export default function Alerts() {
   } else if (alerts) {
     return (
       <Stack direction="horizontal">
-        <AcademicAlert {...alerts} />
-        <MedicalAlert {...alerts} />
+        <Alert
+          alert={alerts.academic_alert?.value}
+          icon={<JournalText className="academic-alert" style={scale} />}
+        />
+        <Alert
+          alert={alerts.medical_alert?.value}
+          icon={<HeartPulseFill className="medical-alert" style={scale} />}
+        />
       </Stack>
     );
   }

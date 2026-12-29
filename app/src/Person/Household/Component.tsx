@@ -1,20 +1,19 @@
 import { Address, Props as AddressProps } from '@/Format/Address';
 import { Label } from '@/Format/Label';
 import { Phone } from '@/Format/Phone';
+import type { PropsWithPerson } from '@/Person/Schema';
 import { useEffect, useState } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
 import Stack from 'react-bootstrap/Stack';
-import { usePerson } from '../Context';
 import { read } from './Actions';
 import type Schema from './Schema';
 
 type Prefix = 'primary_address' | 'secondary_address_1' | 'secondary_address_2';
 
-export default function Household() {
+export default function Household({ person }: PropsWithPerson) {
   const [household, setHousehold] = useState<Schema | null | undefined>(
     undefined
   );
-  const { person } = usePerson();
 
   useEffect(() => {
     read(person).then(setHousehold);
