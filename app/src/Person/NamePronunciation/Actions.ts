@@ -8,6 +8,7 @@ import { Veracross } from '@delegated-token/veracross';
 import { NamePronunciation } from './meta.server';
 
 // TODO configurable name pronunciation reference type
+// Issue URL: https://github.com/groton-school/veracross-directory/issues/25
 const type = 3102;
 
 export async function read(person: MinimalPerson) {
