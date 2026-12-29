@@ -15,5 +15,6 @@ export const scope = [
   Veracross.Data.StaffFaculty.READ_SCOPE,
   Veracross.Data.PersonPhotos.LIST_SCOPE,
   Veracross.Data.Relationships.LIST_SCOPE,
-  Veracross.Data.Athletics.Rosters.LIST_SCOPE
+  Veracross.Data.Athletics.Rosters.LIST_SCOPE,
+  Veracross.Data.Directory.Student.LIST_SCOPE
 ];
