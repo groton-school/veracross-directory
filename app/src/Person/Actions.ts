@@ -2,8 +2,8 @@
 
 import { apply as applyPerspective } from '@/auth/Perspective/Actions/apply.server';
 import { current as currentPerspective } from '@/auth/Perspective/Actions/current.server';
-import { boundRead } from '@/auth/Perspective/View/Source/Actions/boundRead.server';
-import type { Subject } from '@/auth/Perspective/View/Subject.server';
+import type { Subject } from '@/auth/Perspective/View/Schema/Subject.server';
+import * as Binding from '@/auth/Perspective/View/Source/Binding/Actions/read.server';
 import { Veracross } from '@delegated-token/veracross';
 import { cache } from 'react';
 import parent from './Parent/binding.server';
@@ -12,10 +12,10 @@ import staffFaculty from './StaffFaculty/binding.server';
 import student from './Student/binding.server';
 
 const binding = {
-  Student: (subject: Subject) => boundRead(student, subject),
-  Parent: (subject: Subject) => boundRead(parent, subject),
-  Faculty: (subject: Subject) => boundRead(staffFaculty, subject),
-  Staff: (subject: Subject) => boundRead(staffFaculty, subject)
+  Student: (subject: Subject) => Binding.read(student, subject),
+  Parent: (subject: Subject) => Binding.read(parent, subject),
+  Faculty: (subject: Subject) => Binding.read(staffFaculty, subject),
+  Staff: (subject: Subject) => Binding.read(staffFaculty, subject)
 };
 
 export async function _read(id: number) {

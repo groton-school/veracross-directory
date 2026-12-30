@@ -1,3 +1,5 @@
+'use client';
+
 import { useScale } from '@/Format/Scale';
 import type { PropsWithPerson } from '@/Person/Schema';
 import { useEffect, useState } from 'react';

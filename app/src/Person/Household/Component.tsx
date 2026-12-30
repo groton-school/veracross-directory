@@ -1,3 +1,5 @@
+'use client';
+
 import { Address, Props as AddressProps } from '@/Format/Address';
 import { Label } from '@/Format/Label';
 import { Phone } from '@/Format/Phone';

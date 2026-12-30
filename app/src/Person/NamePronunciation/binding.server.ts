@@ -1,8 +1,9 @@
 import 'server-only';
 
-import { Binding } from '@/auth/Perspective/View/Source/Schema/Binding.server';
+import Binding from '@/auth/Perspective/View/Source/Binding/Schema.server';
 import { ArrayElement, descendingOrder } from '@battis/typescript-tricks';
 import { Veracross } from '@delegated-token/veracross';
+import NamePronunciation from './Component';
 
 const binding: Binding<
   Veracross.Data.PersonReferenceNumber.ListPersonReferenceNumberCollection,
@@ -19,7 +20,8 @@ const binding: Binding<
       typeof note === 'string' ? new Date(note.replace('Created ', '')) : note
     );
     return first ?? null;
-  }
+  },
+  component: NamePronunciation
 };
 
 export { binding as default };

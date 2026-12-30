@@ -1,12 +1,12 @@
 import 'server-only';
 
-import { Subject } from '@/auth/Perspective/View/Subject.server';
-import { JSONObject } from '@battis/typescript-tricks';
-import Source from '../Schema';
-import { Binding } from '../Schema/Binding.server';
-import { WithSourceApplied } from '../Schema/WithSourceApplied.server';
-import { apply } from './apply.server';
-import { current } from './current.server';
+import { Subject } from '@/auth/Perspective/View/Schema/Subject.server';
+import { apply } from '@/auth/Perspective/View/Source/Actions/apply.server';
+import { current } from '@/auth/Perspective/View/Source/Actions/current.server';
+import type Source from '@/auth/Perspective/View/Source/Schema';
+import { WithSourceApplied } from '@/auth/Perspective/View/Source/Schema/WithSourceApplied.server';
+import type { JSONObject } from '@battis/typescript-tricks';
+import type Binding from '../Schema.server';
 
 type Applied<TransformedResponse extends JSONObject | JSONObject[]> =
   TransformedResponse extends JSONObject[]
@@ -15,16 +15,17 @@ type Applied<TransformedResponse extends JSONObject | JSONObject[]> =
       ? WithSourceApplied<Source, TransformedResponse>
       : never;
 
-export async function boundRead<
+export async function read<
   APIResponse extends JSONObject | JSONObject[],
   TransformedResponse extends JSONObject | JSONObject[] = APIResponse
 >(
   binding: Binding<APIResponse, TransformedResponse>,
-  subject: Subject
+  subject: Subject,
+  source?: Source | null
 ): Promise<Applied<TransformedResponse> | null> {
   try {
     if (binding.read) {
-      const source = await current(binding.name, subject);
+      source = source || (await current(binding.name, subject));
       if (!source) return null;
 
       const { transform = (v) => v } = binding;

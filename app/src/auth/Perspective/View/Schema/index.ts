@@ -1,5 +1,5 @@
 import type Role from '@/Person/Role';
-import type Source from './Source/Schema';
+import type Source from '../Source/Schema';
 
 /*
  * TODO implement relationship-based perspective modifiers

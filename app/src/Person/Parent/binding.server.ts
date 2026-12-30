@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { Binding } from '@/auth/Perspective/View/Source/Schema/Binding.server';
+import Binding from '@/auth/Perspective/View/Source/Binding/Schema.server';
 import { Veracross } from '@delegated-token/veracross';
 import { formatNames, FormattedNames } from '../Schema/FormattedNames';
 

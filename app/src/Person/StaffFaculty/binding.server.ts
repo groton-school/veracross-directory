@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { Binding } from '@/auth/Perspective/View/Source/Schema/Binding.server';
+import Binding from '@/auth/Perspective/View/Source/Binding/Schema.server';
 import { Veracross } from '@delegated-token/veracross';
 import { formatNames, FormattedNames } from '../Schema/FormattedNames';
 
@@ -8,7 +8,7 @@ const binding: Binding<
   Veracross.Data.StaffFaculty.ReadStaffFacultyExpanded,
   Veracross.Data.StaffFaculty.ReadStaffFacultyExpanded & FormattedNames
 > = {
-  label: 'Parent Personal Information',
+  label: 'Faculty & Staff Personal Information',
   name: Veracross.Data.StaffFaculty.READ_SCOPE,
   read: (id) =>
     Veracross.Data.StaffFaculty.read({

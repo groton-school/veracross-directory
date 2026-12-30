@@ -4,7 +4,7 @@ import { DebounceDelayInMilliseconds } from '@/lib/Settings';
 import debounce from 'debounce';
 import { useEffect, useRef } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
-import { update } from '../../Actions';
+import { update } from '../../Actions/update';
 import type Source from '../../Schema';
 import { getDirtyValues } from './DirtyValues';
 
@@ -15,22 +15,13 @@ type Options = {
     UseFormReturn<Source>,
     'subscribe' | 'getValues' | 'reset' | 'formState'
   >;
-  onExampleIdChange: () => void;
 };
 
-export function useAutoSave({
-  viewId,
-  sourceName,
-  methods,
-  onExampleIdChange
-}: Options) {
+export function useAutoSave({ viewId, sourceName, methods }: Options) {
   const { subscribe, getValues, reset, formState } = methods;
 
   const dirtyFieldsRef = useRef(formState.dirtyFields);
   dirtyFieldsRef.current = formState.dirtyFields;
-
-  const onExampleIdChangeRef = useRef(onExampleIdChange);
-  onExampleIdChangeRef.current = onExampleIdChange;
 
   useEffect(() => {
     const debouncedUpdate = debounce(async () => {
@@ -45,15 +36,11 @@ export function useAutoSave({
       });
 
       reset(updated, { keepFieldsRef: true });
-
-      if (patch.exampleId) {
-        onExampleIdChangeRef.current();
-      }
     }, DebounceDelayInMilliseconds);
 
     const unsubscribe = subscribe({
       formState: { values: true },
-      callback: (data) => {
+      callback: () => {
         debouncedUpdate();
       }
     });

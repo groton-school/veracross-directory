@@ -8,7 +8,7 @@ import Spinner from 'react-bootstrap/Spinner';
 import Stack from 'react-bootstrap/Stack';
 import { read } from './Actions';
 import ContactInfo from './ContactInfo/Component';
-import Context from './Context';
+import PersonProvider from './Context';
 import Household from './Household/Component';
 import NamePronunciation from './NamePronunciation/Component';
 import Photo from './Photo/Component';
@@ -30,7 +30,7 @@ export default function Person({
     return <Spinner />;
   } else if (person) {
     return (
-      <Context person={person}>
+      <PersonProvider person={person}>
         <Stack direction="vertical" gap={3}>
           <Stack direction="horizontal" gap={2}>
             <Scale size={3}>
@@ -46,7 +46,7 @@ export default function Person({
           <Household person={person} />
           {children}
         </Stack>
-      </Context>
+      </PersonProvider>
     );
   } else {
     notFound();

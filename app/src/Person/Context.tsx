@@ -10,12 +10,12 @@ const person = createContext<Value | null>(null);
 export function usePerson() {
   const context = useContext(person);
   if (!context) {
-    throw new Error('usePerspective must be used within Perspective');
+    throw new Error('usePerson must be used within PersonProvider');
   }
   return context;
 }
 
-export default function Person({
+export default function PersonProvider({
   children,
   ...value
 }: PropsWithChildren<Value>) {

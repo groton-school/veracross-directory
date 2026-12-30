@@ -1,9 +1,9 @@
 'use server';
 
-import { boundRead } from '@/auth/Perspective/View/Source/Actions/boundRead.server';
-import { Subject } from '@/auth/Perspective/View/Subject.server';
+import { Subject } from '@/auth/Perspective/View/Schema/Subject.server';
+import * as Binding from '@/auth/Perspective/View/Source/Binding/Actions/read.server';
 import binding from './binding.server';
 
 export async function read(subject: Subject) {
-  return boundRead(binding, subject);
+  return Binding.read(binding, subject);
 }

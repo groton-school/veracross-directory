@@ -1,4 +1,4 @@
-import type { BoundSearchResult } from '@/auth/Perspective/View/Source/Schema/Binding.server';
+import type { BoundSearchResult } from '@/auth/Perspective/View/Source/Binding/Schema.server';
 import type { search } from './Actions/search';
 
 type DirectoryEntry = BoundSearchResult<typeof search>;

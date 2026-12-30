@@ -5,7 +5,7 @@ import { views } from '@/db';
 import { isEmpty } from '@/lib/Veracross/Empty';
 import type { UpdateParameters } from '@battis/lazy-firestore/options';
 import { FieldPath, type UpdateData } from '@google-cloud/firestore';
-import type Source from './Schema';
+import type Source from '../Schema';
 
 type Options = {
   viewId: string;

@@ -1,3 +1,5 @@
+'use client';
+
 import { UpdateData } from '@google-cloud/firestore';
 import type { FieldNamesMarkedBoolean } from 'react-hook-form';
 

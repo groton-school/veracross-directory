@@ -1,28 +1,21 @@
 'use client';
 
-import type Role from '@/Person/Role';
+import Role from '@/Person/Role';
 import { notFound } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import Col from 'react-bootstrap/Col';
 import Nav from 'react-bootstrap/Nav';
 import Row from 'react-bootstrap/Row';
 import Spinner from 'react-bootstrap/Spinner';
 import Tab from 'react-bootstrap/Tab';
-import { list } from './View/Actions/list';
-import Component from './View/Component';
-import type View from './View/Schema';
+import Component from '../View/Component';
+import type View from '../View/Schema';
 
 type Props = {
   viewer: Role;
+  views: View[];
 };
 
-export default function Perspective({ viewer }: Props) {
-  const [views, setViews] = useState<View[] | null | undefined>();
-
-  useEffect(() => {
-    list(viewer).then(setViews);
-  }, [viewer]);
-
+export default function Perspective({ viewer, views }: Props) {
   if (views === undefined) {
     return <Spinner />;
   } else if (views?.length) {

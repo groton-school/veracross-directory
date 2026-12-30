@@ -2,7 +2,7 @@
 
 import { createContext, PropsWithChildren, useContext } from 'react';
 
-type Scale = {
+type Value = {
   /** Size of the element in ems */
   size?: number;
 
@@ -16,7 +16,7 @@ type Scale = {
   aspectRatio?: number;
 };
 
-const context = createContext<Scale>({ height: 1 });
+const scale = createContext<Value>({ height: 1 });
 
 /**
  * ```tsx
@@ -25,11 +25,11 @@ const context = createContext<Scale>({ height: 1 });
  * @returns Height and width style properties
  */
 export function useScale() {
-  const perspective = useContext(context);
-  if (!perspective) {
-    throw new Error('usePerspective must be used within Perspective');
+  const context = useContext(scale);
+  if (!context) {
+    throw new Error('useScale must be used within Scale');
   }
-  let { size, width, height = 1, aspectRatio } = perspective;
+  let { size, width, height = 1, aspectRatio } = context;
   if (size) {
     height = size;
     width = size;
@@ -45,7 +45,7 @@ export function useScale() {
 
 export default function Scale({
   children,
-  ...scale
-}: PropsWithChildren<Scale>) {
-  return <context.Provider value={scale}>{children}</context.Provider>;
+  ...value
+}: PropsWithChildren<Value>) {
+  return <scale.Provider value={value}>{children}</scale.Provider>;
 }

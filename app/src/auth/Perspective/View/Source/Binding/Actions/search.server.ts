@@ -1,28 +1,29 @@
-import { ArrayElement, JSONObject } from '@battis/typescript-tricks';
-
 import 'server-only';
 
 import * as Perspective from '@/auth/Perspective/Actions/source.server';
-import { Binding } from '../Schema/Binding.server';
-import { WithSourceApplied } from '../Schema/WithSourceApplied.server';
-import { apply } from './apply.server';
+import { apply } from '@/auth/Perspective/View/Source/Actions/apply.server';
+import Source from '@/auth/Perspective/View/Source/Schema';
+import { WithSourceApplied } from '@/auth/Perspective/View/Source/Schema/WithSourceApplied.server';
+import { JSONObject } from '@battis/typescript-tricks';
+import Binding from '../Schema.server';
 
-export async function boundSearch<
+export async function search<
   APIResponseElement extends JSONObject,
   TransformedResponseElement extends JSONObject
 >(
   binding: Binding<APIResponseElement, TransformedResponseElement>,
-  query: string
+  query: string,
+  source?: Source | null
 ) {
   try {
     if (binding.search) {
-      const source = await Perspective.source(binding.name);
+      source = source || (await Perspective.source(binding.name));
       if (source) {
         const { transform = (v) => v } = binding;
         const results = await binding.search(query);
         if (results.length) {
           return results
-            .map((elt) => apply(source, transform(elt)))
+            .map((elt) => source && apply(source, transform(elt)))
             .filter((elt) => !!elt) as WithSourceApplied<
             typeof source,
             TransformedResponseElement

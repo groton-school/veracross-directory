@@ -1,7 +1,7 @@
 import 'server-only';
 
 import * as View from '@/auth/Perspective/View/Actions/current.server';
-import { Subject } from '@/auth/Perspective/View/Subject.server';
+import { Subject } from '@/auth/Perspective/View/Schema/Subject.server';
 import { cache } from 'react';
 import Source from '../Schema';
 

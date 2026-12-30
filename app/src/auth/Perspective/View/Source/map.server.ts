@@ -9,7 +9,7 @@ import StaffFaculty from '@/Person/StaffFaculty/binding.server';
 import Alerts from '@/Person/Student/Alerts/binding.server';
 import Student from '@/Person/Student/binding.server';
 import StudentDirectoryEntry from '@/Person/Student/Directory/binding.server';
-import type { Binding } from './Schema/Binding.server';
+import type Binding from './Binding/Schema.server';
 
 export const map: Partial<Record<string, Binding<any>>> = {
   [Parent.name]: Parent,
