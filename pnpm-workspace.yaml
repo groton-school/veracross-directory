@@ -20,7 +20,7 @@ catalogs:
     next-auth: ^5.0.0-beta.32
     next: ^16.5.3
   dev:
-    '@battis/eslint': ^3.0.10
+    '@battis/eslint': ^3.1.0
     '@battis/workspace': ^0.0.12
     '@tsconfig/node-lts': ^24.0.1
     '@types/node': ^24.19.5
@@ -35,4 +35,5 @@ minimumReleaseAgeExclude:
   - '@battis/*'
   - '@groton/*'
   - '@delegated-token/*'
-  - monorepo-package-paths@1.0.5
+  - monorepo-package-paths@1.0.5 || 1.0.6
+  - '@qui-cli/colors@3.2.7'
