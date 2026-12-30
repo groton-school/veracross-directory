@@ -1,7 +1,6 @@
 'use client';
 
 import { useScale } from '@/Format/Scale';
-import type { PropsWithPerson } from '@/Person/Schema';
 import { useEffect, useState } from 'react';
 import { HeartPulseFill, JournalText } from 'react-bootstrap-icons';
 import Spinner from 'react-bootstrap/Spinner';
@@ -12,9 +11,12 @@ import { Alert } from './Alert';
 
 import './styles.scss';
 
-export default function Alerts({ person }: PropsWithPerson) {
+import { usePerson } from '@/Person/Context';
+
+export default function Alerts() {
   const scale = useScale();
   const [alerts, setAlerts] = useState<Schema | null | undefined>(undefined);
+  const { person } = usePerson();
 
   useEffect(() => {
     read(person).then(setAlerts);

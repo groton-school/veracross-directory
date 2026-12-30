@@ -1,14 +1,19 @@
 'use client';
 
-import { useContext } from 'react';
+import { HumanReadableText } from '@/Format/HumanReadableText';
+import { read } from '@/Person/Actions';
+import PersonProvider from '@/Person/Context';
+import Person from '@/Person/Schema';
+import { useContext, useEffect, useState } from 'react';
 import Accordion from 'react-bootstrap/Accordion';
-import AccordionContext from 'react-bootstrap/AccordionContext';
+import AccordionContext, {
+  AccordionEventKey
+} from 'react-bootstrap/AccordionContext';
 import Col from 'react-bootstrap/Col';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import Form from 'react-bootstrap/Form';
 import Row from 'react-bootstrap/Row';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { HumanReadableText } from '../../../../../Format/HumanReadableText';
 import { useBinding } from '../Binding/Context';
 import Example from '../Example/Component';
 import { useExample } from '../Example/Hooks';
@@ -20,10 +25,9 @@ import { useAutoSave } from './Hooks/AutoSave';
 type Props = { viewId: string; source: Schema };
 
 export default function Source({ viewId, source }: Props) {
+  const [person, setPerson] = useState<Person | null>(null);
   const { activeEventKey } = useContext(AccordionContext);
-  const expanded = Array.isArray(activeEventKey)
-    ? activeEventKey.includes(source.name)
-    : activeEventKey === source.name;
+  const expanded = isExpanded(activeEventKey, source);
   const methods = useForm<Schema>({ defaultValues: source });
   const { register } = methods;
 
@@ -41,8 +45,14 @@ export default function Source({ viewId, source }: Props) {
     control: methods.control,
     name: 'exampleId'
   });
+
   const { example } = useExample({ expanded, methods });
   useDefaultProperties({ example, methods });
+
+  useEffect(() => {
+    if (!exampleId || !expanded) return;
+    read(exampleId).then(setPerson);
+  }, [exampleId, expanded]);
 
   return (
     <FormProvider {...methods}>
@@ -71,7 +81,6 @@ export default function Source({ viewId, source }: Props) {
                     />
                   ))}
                 <hr />
-                <p>Unmatched Properties</p>
                 {Object.entries(source.properties)
                   .filter(
                     ([name, property]) =>
@@ -82,7 +91,15 @@ export default function Source({ viewId, source }: Props) {
                   ))}
               </Col>
               <Col sm={7}>
-                <Example name={source.name} id={exampleId} />
+                {person && (
+                  <PersonProvider person={person}>
+                    <Example
+                      name={source.name}
+                      id={exampleId}
+                      example={example}
+                    />
+                  </PersonProvider>
+                )}
               </Col>
             </Row>
           </Accordion.Body>
@@ -90,4 +107,9 @@ export default function Source({ viewId, source }: Props) {
       </Form>
     </FormProvider>
   );
+}
+function isExpanded(activeEventKey: AccordionEventKey, source: Schema) {
+  return Array.isArray(activeEventKey)
+    ? activeEventKey.includes(source.name)
+    : activeEventKey === source.name;
 }

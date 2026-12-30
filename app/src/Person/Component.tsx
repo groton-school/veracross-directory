@@ -34,16 +34,16 @@ export default function Person({
         <Stack direction="vertical" gap={3}>
           <Stack direction="horizontal" gap={2}>
             <Scale size={3}>
-              <Photo person={person} />
+              <Photo />
             </Scale>
             <h1>{person[XProp.FormalName]?.value}</h1>
             <Scale size={1.5}>
-              <NamePronunciation person={person} />
+              <NamePronunciation />
             </Scale>
-            <Alerts person={person} />
+            <Alerts />
           </Stack>
-          <ContactInfo person={person} />
-          <Household person={person} />
+          <ContactInfo />
+          <Household />
           {children}
         </Stack>
       </PersonProvider>

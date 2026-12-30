@@ -8,14 +8,14 @@ import type Example from './Schema';
 
 type Options = {
   expanded: boolean;
-  methods: Pick<UseFormReturn<Source>, 'control' | 'getValues'>;
+  methods: Pick<UseFormReturn<Source>, 'control'>;
 };
 
 export function useExample({ expanded, methods }: Options) {
   const [example, setExample] = useState<Example>();
-  const { control, getValues } = methods;
+  const { control } = methods;
 
-  const id = useWatch({ control, name: 'exampleId' });
+  const source = useWatch({ control });
 
   useEffect(() => {
     if (!expanded) {
@@ -25,8 +25,8 @@ export function useExample({ expanded, methods }: Options) {
     let canceled = false;
 
     async function load() {
-      if (!id) return;
-      const result = await read(getValues(), id);
+      if (!source.name || !source.exampleId) return;
+      const result = await read(source as Source, source.exampleId);
       if (!canceled) {
         setExample(result);
       }
@@ -37,7 +37,7 @@ export function useExample({ expanded, methods }: Options) {
     return () => {
       canceled = true;
     };
-  }, [expanded, id, getValues]);
+  }, [expanded, source]);
 
   return { example };
 }

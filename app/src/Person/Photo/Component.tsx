@@ -1,17 +1,18 @@
 'use client';
 
 import { useScale } from '@/Format/Scale';
-import type { PropsWithPerson } from '@/Person/Schema';
 import { useEffect, useState } from 'react';
 import Image from 'react-bootstrap/Image';
 import Spinner from 'react-bootstrap/Spinner';
+import { usePerson } from '../Context';
 import { XProp } from '../Schema/XProp';
 import { read } from './Actions';
 import type Schema from './Schema';
 
-export default function Photo({ person }: PropsWithPerson) {
+export default function Photo() {
   const [photo, setPhoto] = useState<Schema | undefined | null>(undefined);
   const scale = useScale();
+  const { person } = usePerson();
 
   useEffect(() => {
     read(person).then(setPhoto);

@@ -53,7 +53,7 @@ type Binding<
    * The React component that renders this souce, which expects
    * {@link PropsWithPerson}
    */
-  component?: ComponentType<PropsWithPerson>;
+  component?: ComponentType<{}>;
 };
 
 export type BoundResponse<Read extends (subject: Subject) => any> =

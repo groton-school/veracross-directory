@@ -1,7 +1,7 @@
 'use client';
 
 import { useScale } from '@/Format/Scale';
-import type { PropsWithPerson } from '@/Person/Schema';
+import { usePerson } from '@/Person/Context';
 import { XProp } from '@/Person/Schema/XProp';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
@@ -10,11 +10,13 @@ import { read } from '../Actions';
 import type Schema from '../Schema';
 import icon from './noun-ear-1616239.svg';
 
-export default function NamePronunciation({ person }: PropsWithPerson) {
+export default function NamePronunciation() {
   const scale = useScale();
   const [namePronunciation, setNamePronunciation] = useState<
     Schema | null | undefined
   >(undefined);
+  const { person } = usePerson();
+
   useEffect(() => {
     read(person).then(setNamePronunciation);
   }, [person]);
