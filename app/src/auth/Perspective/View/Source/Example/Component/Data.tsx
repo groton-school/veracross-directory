@@ -31,7 +31,9 @@ export function Data({ example }: Props) {
             <tr>
               <th>{label || name}</th>
               <td>
-                <RawJSON json={value} />
+                <RawJSON
+                  json={value && value.description ? value.description : value}
+                />
               </td>
             </tr>
           );

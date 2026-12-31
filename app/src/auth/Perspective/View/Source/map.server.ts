@@ -1,6 +1,7 @@
 import 'server-only';
 
 import ContactInfo from '@/Person/ContactInfo/binding.server';
+import Health from '@/Person/Health/binding.server';
 import Household from '@/Person/Household/binding.server';
 import NamePronunciation from '@/Person/NamePronunciation/binding.server';
 import Parent from '@/Person/Parent/binding.server';
@@ -16,6 +17,7 @@ export const map: Partial<Record<string, Binding<any>>> = {
   [StaffFaculty.name]: StaffFaculty,
   [Student.name]: Student,
 
+  [Health.name]: Health,
   [Photo.name]: Photo,
   [NamePronunciation.name]: NamePronunciation,
   [Alerts.name]: Alerts,

@@ -1,9 +1,9 @@
 'use client';
 
 import { createContext, PropsWithChildren, useContext } from 'react';
-import Schema from './Schema';
+import Person from './Schema';
 
-type Value = { person: Schema };
+type Value = { person: Person };
 
 const person = createContext<Value | null>(null);
 

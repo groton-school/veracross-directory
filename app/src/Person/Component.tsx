@@ -9,6 +9,7 @@ import Stack from 'react-bootstrap/Stack';
 import { read } from './Actions';
 import ContactInfo from './ContactInfo/Component';
 import PersonProvider from './Context';
+import Pronouns from './Health/Component/Pronouns';
 import Household from './Household/Component';
 import NamePronunciation from './NamePronunciation/Component';
 import Photo from './Photo/Component';
@@ -36,7 +37,10 @@ export default function Person({
             <Scale size={3}>
               <Photo />
             </Scale>
-            <h1>{person[XProp.FormalName]?.value}</h1>
+            <div>
+              <h1>{person[XProp.FormalName]?.value}</h1>
+              <Pronouns />
+            </div>
             <Scale size={1.5}>
               <NamePronunciation />
             </Scale>

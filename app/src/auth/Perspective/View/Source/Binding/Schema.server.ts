@@ -1,5 +1,4 @@
 import { Subject } from '@/auth/Perspective/View/Schema/Subject.server';
-import { PropsWithPerson } from '@/Person/Schema';
 import { JSONObject } from '@battis/typescript-tricks';
 import { ComponentType } from 'react';
 
@@ -50,8 +49,7 @@ type Binding<
   transform?: (data: APIResponse | null) => TransformedResponse | null;
 
   /**
-   * The React component that renders this souce, which expects
-   * {@link PropsWithPerson}
+   * The React component that renders this souce
    */
   component?: ComponentType<{}>;
 };

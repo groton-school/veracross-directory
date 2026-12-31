@@ -12,6 +12,7 @@ import { Alert } from './Alert';
 import './styles.scss';
 
 import { usePerson } from '@/Person/Context';
+import { allergies } from '@/Person/Health/Actions/allergies';
 
 export default function Alerts() {
   const scale = useScale();
@@ -19,7 +20,28 @@ export default function Alerts() {
   const { person } = usePerson();
 
   useEffect(() => {
-    read(person).then(setAlerts);
+    read(person).then((alerts) => {
+      if (alerts?.medical_alert?.label) {
+        allergies(person).then((allergies) => {
+          if (!allergies) return;
+          if (alerts.medical_alert?.value) {
+            setAlerts({
+              ...alerts,
+              medical_alert: {
+                label: alerts.medical_alert?.label || 'Medical Alert',
+                value: `<div>${alerts.medical_alert?.value}</div><div><strong>${allergies?.label}</strong> ${allergies.value}</div>`
+              }
+            });
+          } else {
+            setAlerts({
+              ...alerts,
+              medical_alert: allergies
+            });
+          }
+        });
+      }
+      setAlerts(alerts);
+    });
   }, [person]);
 
   if (alerts === undefined) {
@@ -28,11 +50,11 @@ export default function Alerts() {
     return (
       <Stack direction="horizontal">
         <Alert
-          alert={alerts.academic_alert?.value}
+          alert={alerts.academic_alert}
           icon={<JournalText className="academic-alert" style={scale} />}
         />
         <Alert
-          alert={alerts.medical_alert?.value}
+          alert={alerts.medical_alert}
           icon={<HeartPulseFill className="medical-alert" style={scale} />}
         />
       </Stack>

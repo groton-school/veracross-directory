@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useWatch, type UseFormReturn } from 'react-hook-form';
 import type Source from '../Schema';
 import { read } from './Actions/read';
+import { search } from './Actions/search';
 import type Example from './Schema';
 
 type Options = {
@@ -26,7 +27,12 @@ export function useExample({ expanded, methods }: Options) {
 
     async function load() {
       if (!source.name || !source.exampleId) return;
-      const result = await read(source as Source, source.exampleId);
+      let result = await read(source as Source, source.exampleId);
+      if (!result) {
+        const [first] = await search(source as Source, 'Clemens');
+        result = first;
+      }
+
       if (!canceled) {
         setExample(result);
       }
