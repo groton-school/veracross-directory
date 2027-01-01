@@ -2,7 +2,6 @@
 
 import SubjectProvider from '@/auth/Perspective/View/Subject/Context';
 import Scale from '@/Format/Scale';
-import type { Identifier } from '@/lib/Identifier';
 import { notFound } from 'next/navigation';
 import { PropsWithChildren, useEffect, useState } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
@@ -21,7 +20,7 @@ import Alerts from './Student/Alerts/Component';
 export default function Person({
   id,
   children
-}: Identifier & PropsWithChildren) {
+}: { id: number } & PropsWithChildren) {
   const [person, setPerson] = useState<Schema | null | undefined>(undefined);
 
   useEffect(() => {

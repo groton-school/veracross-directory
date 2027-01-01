@@ -1,15 +1,7 @@
 'use client';
 
-import SubjectProvider from '@/auth/Perspective/View/Subject/Context';
 import Component from '@/Directory/Component/Entry';
 import { Email } from '@/Format/Email';
-import Scale from '@/Format/Scale';
-import Pronouns from '@/Person/Health/Component/Pronouns';
-import NamePronunciation from '@/Person/NamePronunciation/Component';
-import Photo from '@/Person/Photo/Component';
-import { roles } from '@/Person/Role';
-import { XProp } from '@/Person/Schema/XProp';
-import Stack from 'react-bootstrap/Stack';
 import Schema from '../Schema.boilerplate';
 
 type Props = { data: Schema };

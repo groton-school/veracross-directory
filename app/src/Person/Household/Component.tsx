@@ -7,7 +7,6 @@ import { Phone } from '@/Format/Phone';
 import { useEffect, useState } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
 import Stack from 'react-bootstrap/Stack';
-import { usePerson } from '../Context';
 import read from './Actions/read';
 import readBoilerplate from './Actions/read.boilerplate';
 import type Schema from './Schema.boilerplate';

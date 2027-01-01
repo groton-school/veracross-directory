@@ -9,7 +9,7 @@ type Props = { example?: JSONValue | object };
 
 export function Data({ example }: Props) {
   if (!example) return null;
-  if (typeof example !== 'object') return <RawJSON json={example} />;
+  if (typeof example !== 'object') return <RawJSON value={example} />;
   if (Array.isArray(example))
     return (
       <>
@@ -32,7 +32,7 @@ export function Data({ example }: Props) {
               <th>{label || name}</th>
               <td>
                 <RawJSON
-                  json={value && value.description ? value.description : value}
+                  value={value && value.description ? value.description : value}
                 />
               </td>
             </tr>

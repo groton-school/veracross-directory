@@ -1,9 +1,7 @@
-import { JSONValue } from '@battis/typescript-tricks';
-
 interface Props {
-  json: unknown;
+  value: unknown;
 }
 
-export function RawJSON({ json }: Props) {
-  return <pre lang="json">{JSON.stringify(json, null, 2)}</pre>;
+export function RawJSON({ value }: Props) {
+  return <pre lang="json">{JSON.stringify(value, null, 2)}</pre>;
 }
