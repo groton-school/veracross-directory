@@ -16,23 +16,22 @@ type Props = {
 export function Alert({ alert, icon }: Props) {
   const scale = useScale();
 
-  if (alert && alert.value) {
-    return (
-      <OverlayTrigger
-        trigger="hover"
-        placement="bottom"
-        overlay={
-          <Popover>
-            <Popover.Header>{alert.label}</Popover.Header>
-            <Popover.Body
-              dangerouslySetInnerHTML={{ __html: alert.value || '' }}
-            />
-          </Popover>
-        }
-      >
-        <span>{icon}</span>
-      </OverlayTrigger>
-    );
-  }
-  return null;
+  if (!alert?.value) return null;
+
+  return (
+    <OverlayTrigger
+      trigger="hover"
+      placement="bottom"
+      overlay={
+        <Popover>
+          <Popover.Header>{alert.label}</Popover.Header>
+          <Popover.Body
+            dangerouslySetInnerHTML={{ __html: alert.value || '' }}
+          />
+        </Popover>
+      }
+    >
+      <span>{icon}</span>
+    </OverlayTrigger>
+  );
 }

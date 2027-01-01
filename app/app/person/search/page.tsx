@@ -4,12 +4,13 @@ import { search } from '@/Directory/Student/Actions/search.boilerplate';
 import Entry from '@/Directory/Student/Component/Entry';
 import Schema from '@/Directory/Student/Schema.boilerplate';
 import { DebounceDelayInMilliseconds, PageSize } from '@/lib/Settings';
-import { ascendingOrder } from '@battis/typescript-tricks';
+import { descendingOrder } from '@battis/typescript-tricks';
 import debounce from 'debounce';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
+import FloatingLabel from 'react-bootstrap/esm/FloatingLabel';
 import Table from 'react-bootstrap/esm/Table';
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
@@ -32,7 +33,7 @@ export default function Page() {
     () =>
       debounce(async (query: string) => {
         const results = await search(query);
-        setResults(ascendingOrder(results).by('entry_sort_name'));
+        setResults(descendingOrder(results).by('entry_sort_name'));
         setPage(0);
       }, DebounceDelayInMilliseconds),
     []
@@ -54,9 +55,13 @@ export default function Page() {
           <Form>
             <Form.Group>
               <InputGroup>
-                <InputGroup.Text>Search Students</InputGroup.Text>
-                <Form.Control {...register('query')}></Form.Control>
-                <Button type="submit">Search</Button>
+                <InputGroup.Text>Student Directory</InputGroup.Text>
+                <FloatingLabel label="Search by name">
+                  <Form.Control
+                    {...register('query')}
+                    placeholder="Endicott Peabody"
+                  ></Form.Control>
+                </FloatingLabel>
               </InputGroup>
             </Form.Group>
           </Form>

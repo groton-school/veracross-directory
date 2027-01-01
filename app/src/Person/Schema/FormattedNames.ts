@@ -21,9 +21,8 @@ export function formatNames<
   person: T | undefined,
   options: Partial<Record<Format, Token[]>> = {}
 ): (T & FormattedNames) | null {
-  if (person === undefined) {
-    return null;
-  }
+  if (person === undefined) return null;
+
   const template: Record<Format, Token[]> = {
     [XProp.NickName]: [person.preferred_name || person.first_name],
     [XProp.InformalName]: [XProp.NickName, person.last_name],

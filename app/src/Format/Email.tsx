@@ -16,18 +16,18 @@ export function Email({ email }: Props) {
   } catch (_) {
     // no person provider available
   }
-  if (email) {
-    return (
-      <div>
-        <a
-          href={`mailto:${encodeURIComponent(
-            `"${person && person[XProp.InformalName]?.value}"<`
-          )}${email}${encodeURIComponent('>')}`}
-        >
-          <code>{email}</code>
-        </a>
-      </div>
-    );
-  }
-  return null;
+
+  if (!email) return null;
+
+  return (
+    <div>
+      <a
+        href={`mailto:${encodeURIComponent(
+          `"${person && person[XProp.InformalName]?.value}"<`
+        )}${email}${encodeURIComponent('>')}`}
+      >
+        <code>{email}</code>
+      </a>
+    </div>
+  );
 }

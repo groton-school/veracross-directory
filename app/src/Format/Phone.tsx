@@ -3,12 +3,11 @@ interface Props {
 }
 
 export function Phone({ phone }: Props) {
-  if (phone) {
-    return (
-      <div>
-        <a href={`tel:${phone}`}>{phone}</a>
-      </div>
-    );
-  }
-  return null;
+  if (!phone) return null;
+
+  return (
+    <div>
+      <a href={`tel:${phone}`}>{phone}</a>
+    </div>
+  );
 }

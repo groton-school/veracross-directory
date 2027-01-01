@@ -24,7 +24,9 @@ export default function Entry({ data }: Props) {
       <td className="fit">
         <Email email={data.email?.value} />
       </td>
-      <td>{data.entry_sort_name?.value}</td>
+      <td>
+        {data.grade_level?.value || data.grade_level_id?.value.description}
+      </td>
     </tr>
   );
 }

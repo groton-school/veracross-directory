@@ -7,10 +7,10 @@ import { Subject } from '../Subject/Schema.server';
 
 async function _current(subject: Subject) {
   const perspective = await Perspective.current();
-  if (perspective) {
-    return apply(perspective, subject);
-  }
-  return null;
+
+  if (!perspective) return null;
+
+  return apply(perspective, subject);
 }
 
 export const current = cache(_current);

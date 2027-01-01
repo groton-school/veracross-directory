@@ -11,23 +11,24 @@ export async function search<B extends Binding<any, any>>(
   source?: Source | null
 ) {
   try {
-    if (binding.search) {
-      source = source || (await Perspective.source(binding.name));
-      if (source) {
-        const { transform = (v) => v } = binding;
-        const results = await binding.search(query);
-        if (results.length) {
-          return (
-            results
-              // TODO improve typing
-              // Issue URL: https://github.com/groton-school/veracross-directory/issues/26
-              .map((elt: any) => source && apply(source, transform(elt)))
-              .filter((elt: any) => !!elt) as BoundData<B>[]
-          );
-        }
-      }
-    }
-    return [];
+    if (!binding.search) return [];
+
+    source = source || (await Perspective.source(binding.name));
+
+    if (!source) return [];
+
+    const { transform = (v) => v } = binding;
+    const results = await binding.search(query);
+
+    if (!results.length) return [];
+
+    return (
+      results
+        // TODO improve typing
+        // Issue URL: https://github.com/groton-school/veracross-directory/issues/26
+        .map((elt: any) => source && apply(source, transform(elt)))
+        .filter((elt: any) => !!elt) as BoundData<B>[]
+    );
   } catch (error) {
     throw new Error(`Error searching ${binding.label}`, {
       cause: { query, error }

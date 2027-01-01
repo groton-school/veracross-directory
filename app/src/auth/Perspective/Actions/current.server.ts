@@ -6,10 +6,10 @@ import { read } from './read.server';
 
 async function _current() {
   const user = await Session.user();
-  if (user) {
-    return await read(user);
-  }
-  return null;
+
+  if (!user) return null;
+
+  return await read(user);
 }
 
 export const current = cache(_current);

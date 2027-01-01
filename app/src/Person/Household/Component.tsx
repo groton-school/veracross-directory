@@ -32,42 +32,41 @@ export default function Household({ household_id, data }: Props) {
     }
   }, [subject]);
 
-  if (household === undefined) {
-    return <Spinner />;
-  } else if (household) {
-    return (
-      <Stack direction="vertical" gap={2}>
-        <Label
-          visible={!!anyFields(household, 'primary_address')}
-          label="Primary"
-        >
-          <Stack direction="vertical" gap={2}>
-            <Address {...prefixGroup(household, 'primary_address')} />
-            <Phone phone={household.primary_address_phone?.value} />
-          </Stack>
-        </Label>
-        <Label
-          visible={!!anyFields(household, 'secondary_address_1')}
-          label="Secondary 1"
-        >
-          <Stack direction="vertical" gap={2}>
-            <Address {...prefixGroup(household, 'secondary_address_1')} />
-            <Phone phone={household.secondary_address_1_phone?.value} />
-          </Stack>
-        </Label>
-        <Label
-          visible={!!anyFields(household, 'secondary_address_2')}
-          label="Secondary 2"
-        >
-          <Stack direction="vertical" gap={2}>
-            <Address {...prefixGroup(household, 'secondary_address_2')} />
-            <Phone phone={household.secondary_address_2_phone?.value} />
-          </Stack>
-        </Label>
-      </Stack>
-    );
-  }
-  return null;
+  if (household === undefined) return <Spinner />;
+
+  if (!household) return null;
+
+  return (
+    <Stack direction="vertical" gap={2}>
+      <Label
+        visible={!!anyFields(household, 'primary_address')}
+        label="Primary"
+      >
+        <Stack direction="vertical" gap={2}>
+          <Address {...prefixGroup(household, 'primary_address')} />
+          <Phone phone={household.primary_address_phone?.value} />
+        </Stack>
+      </Label>
+      <Label
+        visible={!!anyFields(household, 'secondary_address_1')}
+        label="Secondary 1"
+      >
+        <Stack direction="vertical" gap={2}>
+          <Address {...prefixGroup(household, 'secondary_address_1')} />
+          <Phone phone={household.secondary_address_1_phone?.value} />
+        </Stack>
+      </Label>
+      <Label
+        visible={!!anyFields(household, 'secondary_address_2')}
+        label="Secondary 2"
+      >
+        <Stack direction="vertical" gap={2}>
+          <Address {...prefixGroup(household, 'secondary_address_2')} />
+          <Phone phone={household.secondary_address_2_phone?.value} />
+        </Stack>
+      </Label>
+    </Stack>
+  );
 }
 
 function anyFields(household: Schema, prefix: Prefix) {

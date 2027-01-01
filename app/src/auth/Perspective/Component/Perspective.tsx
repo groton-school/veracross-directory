@@ -16,38 +16,36 @@ type Props = {
 };
 
 export default function Perspective({ viewer, views }: Props) {
-  if (views === undefined) {
-    return <Spinner />;
-  } else if (views?.length) {
-    const [{ id }] = views;
-    return (
-      <>
-        <h1>{viewer} viewing…</h1>
-        <Tab.Container defaultActiveKey={id}>
-          <Row>
-            <Col sm={3}>
-              <Nav variant="pills" className="flex-column">
-                {Object.values(views).map(({ id, subject }) => (
-                  <Nav.Item key={id}>
-                    <Nav.Link eventKey={id}>{subject}</Nav.Link>
-                  </Nav.Item>
-                ))}
-              </Nav>
-            </Col>
-            <Col sm={9}>
-              <Tab.Content>
-                {views.map((view) => (
-                  <Tab.Pane key={view.id} eventKey={view.id}>
-                    <Component view={view} />
-                  </Tab.Pane>
-                ))}
-              </Tab.Content>
-            </Col>
-          </Row>
-        </Tab.Container>
-      </>
-    );
-  } else {
-    notFound();
-  }
+  if (views === undefined) return <Spinner />;
+
+  if (!views?.length) return notFound();
+
+  const [{ id }] = views;
+  return (
+    <>
+      <h1>{viewer} viewing…</h1>
+      <Tab.Container defaultActiveKey={id}>
+        <Row>
+          <Col sm={3}>
+            <Nav variant="pills" className="flex-column">
+              {Object.values(views).map(({ id, subject }) => (
+                <Nav.Item key={id}>
+                  <Nav.Link eventKey={id}>{subject}</Nav.Link>
+                </Nav.Item>
+              ))}
+            </Nav>
+          </Col>
+          <Col sm={9}>
+            <Tab.Content>
+              {views.map((view) => (
+                <Tab.Pane key={view.id} eventKey={view.id}>
+                  <Component view={view} />
+                </Tab.Pane>
+              ))}
+            </Tab.Content>
+          </Col>
+        </Row>
+      </Tab.Container>
+    </>
+  );
 }

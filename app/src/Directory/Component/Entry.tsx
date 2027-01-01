@@ -1,11 +1,11 @@
 import SubjectProvider from '@/auth/Perspective/View/Subject/Context';
-import { Email } from '@/Format/Email';
 import Scale from '@/Format/Scale';
 import Pronouns from '@/Person/Health/Component/Pronouns';
 import NamePronunciation from '@/Person/NamePronunciation/Component';
 import Photo from '@/Person/Photo/Component';
 import Role, { roles } from '@/Person/Role';
 import { XProp } from '@/Person/Schema/XProp';
+import Alerts from '@/Person/Student/Alerts/Component';
 import Stack from 'react-bootstrap/esm/Stack';
 
 type Props = { id: number; role: Role[]; email?: string; name: string };
@@ -31,6 +31,7 @@ export default function Entry({ id, role, name }: Props) {
           </div>
           <Pronouns />
         </div>
+        <Alerts />
       </Stack>
     </SubjectProvider>
   );

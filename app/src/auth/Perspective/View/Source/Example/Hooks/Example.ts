@@ -19,9 +19,7 @@ export function useExample({ expanded, form }: Options) {
   const source = useWatch({ control });
 
   useEffect(() => {
-    if (!expanded) {
-      return;
-    }
+    if (!expanded) return;
 
     let canceled = false;
 

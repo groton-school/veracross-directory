@@ -27,36 +27,34 @@ export default function Person({
     read(id).then(setPerson);
   }, [id]);
 
-  if (person === undefined) {
-    return <Spinner />;
-  } else if (person) {
-    return (
-      <SubjectProvider subject={person}>
-        <PersonProvider person={person}>
-          <Stack direction="vertical" gap={3}>
-            <Stack direction="horizontal" gap={2}>
-              <Scale size={3}>
-                <Photo />
-              </Scale>
+  if (person === undefined) return <Spinner />;
+
+  if (!person) notFound();
+
+  return (
+    <SubjectProvider subject={person}>
+      <PersonProvider person={person}>
+        <Stack direction="vertical" gap={3}>
+          <Stack direction="horizontal" gap={2}>
+            <Scale size={3}>
+              <Photo />
+            </Scale>
+            <div>
               <div>
-                <div>
-                  {person[XProp.FormalName]?.value}{' '}
-                  <Scale size={1.5}>
-                    <NamePronunciation />
-                  </Scale>
-                </div>
-                <Pronouns />
+                {person[XProp.FormalName]?.value}{' '}
+                <Scale size={1.5}>
+                  <NamePronunciation />
+                </Scale>
               </div>
-              <Alerts />
-            </Stack>
-            <ContactInfo />
-            <Household household_id={person.household_id?.value} />
-            {children}
+              <Pronouns />
+            </div>
+            <Alerts />
           </Stack>
-        </PersonProvider>
-      </SubjectProvider>
-    );
-  } else {
-    notFound();
-  }
+          <ContactInfo />
+          <Household household_id={person.household_id?.value} />
+          {children}
+        </Stack>
+      </PersonProvider>
+    </SubjectProvider>
+  );
 }
