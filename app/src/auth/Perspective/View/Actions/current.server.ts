@@ -3,7 +3,7 @@ import 'server-only';
 import { apply } from '@/auth/Perspective/Actions/apply.server';
 import * as Perspective from '@/auth/Perspective/Actions/current.server';
 import { cache } from 'react';
-import { Subject } from '../Schema/Subject.server';
+import { Subject } from '../Subject/Schema.server';
 
 async function _current(subject: Subject) {
   const perspective = await Perspective.current();

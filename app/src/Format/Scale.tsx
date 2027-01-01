@@ -25,11 +25,7 @@ const scale = createContext<Value>({ height: 1 });
  * @returns Height and width style properties
  */
 export function useScale() {
-  const context = useContext(scale);
-  if (!context) {
-    throw new Error('useScale must be used within Scale');
-  }
-  let { size, width, height = 1, aspectRatio } = context;
+  let { size, width, height = 1, aspectRatio } = useContext(scale);
   if (size) {
     height = size;
     width = size;

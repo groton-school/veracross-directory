@@ -17,14 +17,12 @@ export default function Example({
 }) {
   const { map } = useBinding();
   const { [name]: { component } = {} } = map;
-  const Component = component || (() => <RawJSON json={null} />);
-
   return (
     <Card>
       <Card.Header>
         <Scale size={3}>
           <div className="d-flex justify-content-center">
-            <Component />
+            {component || <RawJSON json={null} />}
           </div>
         </Scale>
       </Card.Header>

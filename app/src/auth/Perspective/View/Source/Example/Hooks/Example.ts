@@ -2,19 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import { useWatch, type UseFormReturn } from 'react-hook-form';
-import type Source from '../Schema';
-import { read } from './Actions/read';
-import { search } from './Actions/search';
-import type Example from './Schema';
+import type Source from '../../Schema';
+import { read } from '../Actions/read';
+import { search } from '../Actions/search';
+import type Example from '../Schema';
 
 type Options = {
   expanded: boolean;
-  methods: Pick<UseFormReturn<Source>, 'control'>;
+  form: Pick<UseFormReturn<Source>, 'control'>;
 };
 
-export function useExample({ expanded, methods }: Options) {
+export function useExample({ expanded, form }: Options) {
   const [example, setExample] = useState<Example>();
-  const { control } = methods;
+  const { control } = form;
 
   const source = useWatch({ control });
 
@@ -29,7 +29,8 @@ export function useExample({ expanded, methods }: Options) {
       if (!source.name || !source.exampleId) return;
       let result = await read(source as Source, source.exampleId);
       if (!result) {
-        const [first] = await search(source as Source, 'Clemens');
+        // TODO handle actual example query values
+        const [first] = await search(source as Source, 'aber');
         result = first;
       }
 

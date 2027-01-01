@@ -19,9 +19,11 @@ export default function View({ view }: Props) {
           />
         </Card.Title>
         <Accordion defaultActiveKey={first}>
-          {Object.entries(view.sources).map(([name, source]) => (
-            <Source viewId={view.id} key={name} source={source} />
-          ))}
+          {ascendingOrder(Object.values(view.sources))
+            .by('label')
+            .map((source) => (
+              <Source viewId={view.id} key={source.name} source={source} />
+            ))}
         </Accordion>
       </Card.Body>
     </Card>

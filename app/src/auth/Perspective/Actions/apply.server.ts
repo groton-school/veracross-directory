@@ -6,7 +6,7 @@ import { XProp } from '@/Person/Schema/XProp';
 import { cache } from 'react';
 import * as Composition from '../View/Composition/Actions/merge.server';
 import type Schema from '../View/Composition/Schema.server';
-import { Subject } from '../View/Schema/Subject.server';
+import { Subject } from '../View/Subject/Schema.server';
 
 function _apply(
   perspective: Perspective,

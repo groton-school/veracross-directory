@@ -1,9 +1,8 @@
 'use client';
 
+import { Subject } from '@/auth/Perspective/View/Subject/Schema.server';
 import { HumanReadableText } from '@/Format/HumanReadableText';
-import { read } from '@/Person/Actions';
-import PersonProvider from '@/Person/Context';
-import Person from '@/Person/Schema';
+import { read } from '@/Person/Actions/read';
 import { useContext, useEffect, useState } from 'react';
 import Accordion from 'react-bootstrap/Accordion';
 import AccordionContext, {
@@ -14,22 +13,24 @@ import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import Form from 'react-bootstrap/Form';
 import Row from 'react-bootstrap/Row';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import SubjectProvider from '../../Subject/Context';
 import { useBinding } from '../Binding/Context';
 import Example from '../Example/Component';
-import { useExample } from '../Example/Hooks';
+import { useExample } from '../Example/Hooks/Example';
 import Property from '../Property/Component';
-import { useDefaultProperties } from '../Property/Hooks';
+import { useDefaultProperties } from '../Property/Hooks/DefaultProperties';
 import type Schema from '../Schema';
 import { useAutoSave } from './Hooks/AutoSave';
 
 type Props = { viewId: string; source: Schema };
 
 export default function Source({ viewId, source }: Props) {
-  const [person, setPerson] = useState<Person | null>(null);
+  const [subject, setSubject] = useState<Subject | null>(null);
   const { activeEventKey } = useContext(AccordionContext);
   const expanded = isExpanded(activeEventKey, source);
-  const methods = useForm<Schema>({ defaultValues: source });
-  const { register } = methods;
+  const form = useForm<Schema>({ defaultValues: source });
+  const { register, control } = form;
+  const exampleId = useWatch({ control, name: 'exampleId' });
 
   const {
     map: { [source.name]: { label } = {} }
@@ -38,24 +39,19 @@ export default function Source({ viewId, source }: Props) {
   useAutoSave({
     viewId,
     sourceName: source.name,
-    methods
+    form
   });
 
-  const exampleId = useWatch({
-    control: methods.control,
-    name: 'exampleId'
-  });
-
-  const { example } = useExample({ expanded, methods });
-  useDefaultProperties({ example, methods });
+  const { example } = useExample({ expanded, form });
+  useDefaultProperties({ example, form });
 
   useEffect(() => {
     if (!exampleId || !expanded) return;
-    read(exampleId).then(setPerson);
+    read(exampleId).then(setSubject);
   }, [exampleId, expanded]);
 
   return (
-    <FormProvider {...methods}>
+    <FormProvider {...form}>
       <Form>
         <Accordion.Item eventKey={source.name}>
           <Accordion.Header>
@@ -91,14 +87,14 @@ export default function Source({ viewId, source }: Props) {
                   ))}
               </Col>
               <Col sm={7}>
-                {person && (
-                  <PersonProvider person={person}>
+                {subject && (
+                  <SubjectProvider subject={subject}>
                     <Example
                       name={source.name}
                       id={exampleId}
                       example={example}
                     />
-                  </PersonProvider>
+                  </SubjectProvider>
                 )}
               </Col>
             </Row>

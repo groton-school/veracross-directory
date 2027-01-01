@@ -11,14 +11,14 @@ import { getDirtyValues } from './DirtyValues';
 type Options = {
   viewId: string;
   sourceName: string;
-  methods: Pick<
+  form: Pick<
     UseFormReturn<Source>,
     'subscribe' | 'getValues' | 'reset' | 'formState'
   >;
 };
 
-export function useAutoSave({ viewId, sourceName, methods }: Options) {
-  const { subscribe, getValues, reset, formState } = methods;
+export function useAutoSave({ viewId, sourceName, form }: Options) {
+  const { subscribe, getValues, reset, formState } = form;
 
   const dirtyFieldsRef = useRef(formState.dirtyFields);
   dirtyFieldsRef.current = formState.dirtyFields;

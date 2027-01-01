@@ -1,5 +1,6 @@
 import 'server-only';
 
+import StudentDirectoryEntry from '@/Directory/Student/binding.server';
 import ContactInfo from '@/Person/ContactInfo/binding.server';
 import Health from '@/Person/Health/binding.server';
 import Household from '@/Person/Household/binding.server';
@@ -9,8 +10,7 @@ import Photo from '@/Person/Photo/binding.server';
 import StaffFaculty from '@/Person/StaffFaculty/binding.server';
 import Alerts from '@/Person/Student/Alerts/binding.server';
 import Student from '@/Person/Student/binding.server';
-import StudentDirectoryEntry from '@/Person/Student/Directory/binding.server';
-import type Binding from './Binding/Schema.server';
+import type Binding from './Binding/Schema';
 
 export const map: Partial<Record<string, Binding<any>>> = {
   [Parent.name]: Parent,

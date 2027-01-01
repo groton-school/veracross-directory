@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.min.css';
+import './styles.scss';
 
 export const metadata: Metadata = {
   title: 'Directory',

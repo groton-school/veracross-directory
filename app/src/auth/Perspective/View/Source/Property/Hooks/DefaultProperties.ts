@@ -3,16 +3,16 @@
 import { capitalCase } from 'change-case';
 import { useEffect } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
-import type Example from '../Example/Schema';
-import type Source from '../Schema';
+import type Example from '../../Example/Schema';
+import type Source from '../../Schema';
 
 type Options = {
   example: Example | undefined;
-  methods: Pick<UseFormReturn<Source>, 'getValues' | 'setValue'>;
+  form: Pick<UseFormReturn<Source>, 'getValues' | 'setValue'>;
 };
 
-export function useDefaultProperties({ example, methods }: Options) {
-  const { getValues, setValue } = methods;
+export function useDefaultProperties({ example, form }: Options) {
+  const { getValues, setValue } = form;
 
   useEffect(() => {
     if (!example) return;
