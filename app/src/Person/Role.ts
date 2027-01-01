@@ -11,3 +11,12 @@ export function isRole(value: unknown): value is Role {
 }
 
 export { type Role as default };
+
+// FIXME is there a better way of getting the roles for search results?
+export function roles(...roles: Role[]) {
+  return roles.map((description) => ({
+    id: 0,
+    person_id: 0,
+    role_id: { id: '', description, sort_key: 0 }
+  }));
+}

@@ -1,8 +1,8 @@
-import Binding from '@/auth/Perspective/View/Source/Binding/Schema.server';
+import Binding from '@/auth/Perspective/View/Source/Binding/Schema';
 import { Veracross } from '@delegated-token/veracross';
 import Pronouns from './Component/Pronouns';
 
-const binding: Binding<Veracross.Data.Health.Patients.PatientExpanded> = {
+const binding = {
   label: 'Health Information',
   name: Veracross.Data.Health.Patients.READ_SCOPE,
   read: (id) =>
@@ -11,6 +11,6 @@ const binding: Binding<Veracross.Data.Health.Patients.PatientExpanded> = {
       header: { 'X-API-Value-Lists': 'include' }
     }),
   component: Pronouns
-};
+} satisfies Binding<Veracross.Data.Health.Patients.PatientExpanded>;
 
 export { binding as default };

@@ -1,14 +1,14 @@
 'use client';
 
-import { createContext, PropsWithChildren, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext, useMemo } from 'react';
 import Person from './Schema';
 
 type Value = { person: Person };
 
-const person = createContext<Value | null>(null);
+const personContext = createContext<Value | null>(null);
 
 export function usePerson() {
-  const context = useContext(person);
+  const context = useContext(personContext);
   if (!context) {
     throw new Error('usePerson must be used within PersonProvider');
   }
@@ -17,7 +17,10 @@ export function usePerson() {
 
 export default function PersonProvider({
   children,
-  ...value
+  person
 }: PropsWithChildren<Value>) {
-  return <person.Provider value={value}>{children}</person.Provider>;
+  const value = useMemo(() => ({ person }), [person]);
+  return (
+    <personContext.Provider value={value}>{children}</personContext.Provider>
+  );
 }

@@ -3,15 +3,10 @@ import 'server-only';
 import * as Perspective from '@/auth/Perspective/Actions/source.server';
 import { apply } from '@/auth/Perspective/View/Source/Actions/apply.server';
 import Source from '@/auth/Perspective/View/Source/Schema';
-import { WithSourceApplied } from '@/auth/Perspective/View/Source/Schema/WithSourceApplied.server';
-import { JSONObject } from '@battis/typescript-tricks';
-import Binding from '../Schema.server';
+import Binding, { BoundData } from '../Schema';
 
-export async function search<
-  APIResponseElement extends JSONObject,
-  TransformedResponseElement extends JSONObject
->(
-  binding: Binding<APIResponseElement, TransformedResponseElement>,
+export async function search<B extends Binding<any, any>>(
+  binding: B,
   query: string,
   source?: Source | null
 ) {
@@ -22,12 +17,12 @@ export async function search<
         const { transform = (v) => v } = binding;
         const results = await binding.search(query);
         if (results.length) {
-          return results
-            .map((elt) => source && apply(source, transform(elt)))
-            .filter((elt) => !!elt) as WithSourceApplied<
-            typeof source,
-            TransformedResponseElement
-          >[];
+          return (
+            results
+              // TODO improve typing
+              .map((elt: any) => source && apply(source, transform(elt)))
+              .filter((elt: any) => !!elt) as BoundData<B>[]
+          );
         }
       }
     }

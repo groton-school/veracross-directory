@@ -1,16 +1,11 @@
 import 'server-only';
 
-import Binding from '@/auth/Perspective/View/Source/Binding/Schema.server';
-import { ArrayElement, descendingOrder } from '@battis/typescript-tricks';
+import Binding from '@/auth/Perspective/View/Source/Binding/Schema';
+import { descendingOrder } from '@battis/typescript-tricks';
 import { Veracross } from '@delegated-token/veracross';
 import NamePronunciation from './Component';
 
-const binding: Binding<
-  Veracross.Data.PersonReferenceNumber.ListPersonReferenceNumberCollection,
-  NonNullable<
-    ArrayElement<Veracross.Data.PersonReferenceNumber.ListPersonReferenceNumberCollection>
-  >
-> = {
+const binding = {
   label: 'Name Pronunciation',
   name: Veracross.Data.PersonReferenceNumber.LIST_SCOPE + '#3102',
   read: (person_id) =>
@@ -22,6 +17,6 @@ const binding: Binding<
     return first ?? null;
   },
   component: NamePronunciation
-};
+} satisfies Binding<Veracross.Data.PersonReferenceNumber.ListPersonReferenceNumberCollection>;
 
 export { binding as default };

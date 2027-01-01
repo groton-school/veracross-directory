@@ -1,22 +1,35 @@
 'use client';
 
+import { useSubject } from '@/auth/Perspective/View/Subject/Context';
 import { useScale } from '@/Format/Scale';
+import Person from '@/Person/Schema';
 import { useEffect, useState } from 'react';
 import Image from 'react-bootstrap/Image';
 import Spinner from 'react-bootstrap/Spinner';
 import { usePerson } from '../Context';
 import { XProp } from '../Schema/XProp';
-import { read } from './Actions';
-import type Schema from './Schema';
+import read from './Actions/read.boilerplate';
+import type Schema from './Schema.boilerplate';
 
-export default function Photo() {
-  const [photo, setPhoto] = useState<Schema | undefined | null>(undefined);
+type Props = { data?: Schema | null };
+
+export default function Photo({ data }: Props) {
+  const [photo, setPhoto] = useState<Schema | null | undefined>(data);
   const scale = useScale();
-  const { person } = usePerson();
+  const { subject } = useSubject();
+
+  let person: Person | undefined = undefined;
+  try {
+    const ctx = usePerson();
+    person = ctx.person;
+  } catch (_) {
+    // no person provider available
+  }
 
   useEffect(() => {
-    read(person).then(setPhoto);
-  }, [person]);
+    if (data) return;
+    read(subject).then(setPhoto);
+  }, [subject]);
 
   if (photo == undefined) {
     return <Spinner style={useScale()} />;
@@ -25,7 +38,7 @@ export default function Photo() {
       <div className="ratio ratio-1x1" style={scale}>
         <Image
           src={photo.download_url.value}
-          alt={`Photograph of ${person[XProp.InformalName]?.value || 'a person'}`}
+          alt={`Photograph of ${(person && person[XProp.InformalName]?.value) || 'a person'}`}
           roundedCircle
           style={{
             objectFit: 'cover',

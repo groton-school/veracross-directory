@@ -1,19 +1,25 @@
 'use client';
 
-import { usePerson } from '@/Person/Context';
+import { useSubject } from '@/auth/Perspective/View/Subject/Context';
 import { useEffect, useState } from 'react';
-import { read } from '../Actions/read';
+import read from '../Actions/read.boilerplate';
+import Schema from '../Schema.boilerplate';
 
-export default function Pronouns() {
-  const [pronouns, setPronouns] = useState<string>();
-  const { person } = usePerson();
+type Props = { data?: Schema };
+
+export default function Pronouns({ data }: Props) {
+  const [pronouns, setPronouns] = useState<string | null | undefined>(
+    data?.pronouns?.value.description
+  );
+  const { subject } = useSubject();
 
   useEffect(() => {
-    read(person).then((health) => {
+    if (data) return;
+    read(subject).then((health) => {
       if (!health) return;
       setPronouns(health.pronouns?.value.description);
     });
-  }, [person]);
+  }, [subject]);
 
   if (!pronouns) return null;
 

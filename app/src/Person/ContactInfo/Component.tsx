@@ -1,24 +1,27 @@
 'use client';
 
+import { useSubject } from '@/auth/Perspective/View/Subject/Context';
 import { Email } from '@/Format/Email';
 import { Label } from '@/Format/Label';
 import { Phone } from '@/Format/Phone';
 import { useEffect, useState } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
 import Stack from 'react-bootstrap/Stack';
-import { usePerson } from '../Context';
-import { read } from './Actions';
-import type Schema from './Schema';
+import read from './Actions/read.boilerplate';
+import type Schema from './Schema.boilerplate';
 
-export default function ContactInfo() {
+type Props = { data?: Schema | null };
+
+export default function ContactInfo({ data }: Props) {
   const [contactInfo, setContactInfo] = useState<Schema | null | undefined>(
-    undefined
+    data
   );
-  const { person } = usePerson();
+  const { subject } = useSubject();
 
   useEffect(() => {
-    read(person).then(setContactInfo);
-  }, [person]);
+    if (data) return;
+    read(subject).then(setContactInfo);
+  }, [subject]);
 
   if (contactInfo === undefined) {
     return <Spinner />;

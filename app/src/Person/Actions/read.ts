@@ -2,23 +2,28 @@
 
 import { apply as applyPerspective } from '@/auth/Perspective/Actions/apply.server';
 import { current as currentPerspective } from '@/auth/Perspective/Actions/current.server';
-import type { Subject } from '@/auth/Perspective/View/Schema/Subject.server';
 import * as Binding from '@/auth/Perspective/View/Source/Binding/Actions/read.server';
+import type Source from '@/auth/Perspective/View/Source/Schema';
+import type { Subject } from '@/auth/Perspective/View/Subject/Schema.server';
 import { Veracross } from '@delegated-token/veracross';
 import { cache } from 'react';
-import parent from './Parent/binding.server';
-import { XProp } from './Schema/XProp';
-import staffFaculty from './StaffFaculty/binding.server';
-import student from './Student/binding.server';
+import parent from '../Parent/binding.server';
+import { XProp } from '../Schema/XProp';
+import staffFaculty from '../StaffFaculty/binding.server';
+import student from '../Student/binding.server';
 
 const binding = {
-  Student: (subject: Subject) => Binding.read(student, subject),
-  Parent: (subject: Subject) => Binding.read(parent, subject),
-  Faculty: (subject: Subject) => Binding.read(staffFaculty, subject),
-  Staff: (subject: Subject) => Binding.read(staffFaculty, subject)
+  Student: (subject: Subject, source?: Source | null) =>
+    Binding.read(student, subject),
+  Parent: (subject: Subject, source?: Source | null) =>
+    Binding.read(parent, subject, source),
+  Faculty: (subject: Subject, source?: Source | null) =>
+    Binding.read(staffFaculty, subject, source),
+  Staff: (subject: Subject, source?: Source | null) =>
+    Binding.read(staffFaculty, subject, source)
 };
 
-export async function _read(id: number) {
+export async function _read(id: number, source?: Source | null) {
   try {
     const perspective = await currentPerspective();
     if (perspective) {
@@ -32,7 +37,7 @@ export async function _read(id: number) {
         const data = (
           await Promise.all(
             view.subjects.map(async (role) => {
-              return await binding[role](subject);
+              return await binding[role](subject, source);
             })
           )
         )

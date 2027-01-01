@@ -1,4 +1,4 @@
-import type { read } from '../Actions';
+import type { read } from '../Actions/read';
 
 type Person = NonNullable<Awaited<ReturnType<typeof read>>>;
 

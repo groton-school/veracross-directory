@@ -1,11 +1,16 @@
 'use client';
 
-import { createContext, PropsWithChildren, useContext } from 'react';
-import type Binding from './Schema.server';
+import {
+  createContext,
+  PropsWithChildren,
+  ReactNode,
+  useContext,
+  useMemo
+} from 'react';
 
 type Value = {
   map: Partial<
-    Record<string, Pick<Binding<any>, 'name' | 'label' | 'component'>>
+    Record<string, { name: string; label?: string; component?: ReactNode }>
   >;
 };
 
@@ -21,7 +26,8 @@ export function useBinding() {
 
 export default function BindingProvider({
   children,
-  ...value
+  map
 }: PropsWithChildren<Value>) {
+  const value = useMemo(() => ({ map }), [map]);
   return <binding.Provider value={value}>{children}</binding.Provider>;
 }
