@@ -1,21 +1,19 @@
 'use client';
 
 import SubjectProvider from '@/auth/Perspective/View/Subject/Context';
+import { Name } from '@/Format/Name';
 import Scale from '@/Format/Scale';
 import { notFound } from 'next/navigation';
 import { PropsWithChildren, useEffect, useState } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
 import Stack from 'react-bootstrap/Stack';
-import { read } from './Actions/read';
-import ContactInfo from './ContactInfo/Component';
-import PersonProvider from './Context';
-import Pronouns from './Health/Component/Pronouns';
-import Household from './Household/Component';
-import NamePronunciation from './NamePronunciation/Component';
-import Photo from './Photo/Component';
-import type Schema from './Schema';
-import { XProp } from './Schema/XProp';
-import Alerts from './Student/Alerts/Component';
+import { read } from '../Actions/read';
+import ContactInfo from '../ContactInfo/Component';
+import Household from '../Household/Component';
+import NameProvider from '../Name/Context';
+import Photo from '../Photo/Component';
+import type Schema from '../Schema';
+import Alerts from '../Student/Alerts/Component';
 
 export default function Person({
   id,
@@ -33,28 +31,20 @@ export default function Person({
 
   return (
     <SubjectProvider subject={person}>
-      <PersonProvider person={person}>
+      <NameProvider person={person}>
         <Stack direction="vertical" gap={3}>
           <Stack direction="horizontal" gap={2}>
-            <Scale size={3}>
+            <Scale size={6}>
               <Photo />
             </Scale>
-            <div>
-              <div>
-                {person[XProp.FormalName]?.value}{' '}
-                <Scale size={1.5}>
-                  <NamePronunciation />
-                </Scale>
-              </div>
-              <Pronouns />
-            </div>
+            <Name />
             <Alerts />
           </Stack>
           <ContactInfo />
           <Household household_id={person.household_id?.value} />
           {children}
         </Stack>
-      </PersonProvider>
+      </NameProvider>
     </SubjectProvider>
   );
 }

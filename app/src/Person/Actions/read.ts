@@ -14,7 +14,7 @@ import student from '../Student/binding.server';
 
 const binding = {
   Student: (subject: Subject, source?: Source | null) =>
-    Binding.read(student, subject),
+    Binding.read(student, subject, source),
   Parent: (subject: Subject, source?: Source | null) =>
     Binding.read(parent, subject, source),
   Faculty: (subject: Subject, source?: Source | null) =>

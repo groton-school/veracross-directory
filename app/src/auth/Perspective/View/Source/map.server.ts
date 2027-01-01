@@ -1,6 +1,8 @@
 import 'server-only';
 
-import StudentDirectoryEntry from '@/Directory/Student/binding.server';
+import FacultyDirectory from '@/Directory/Faculty/binding.server';
+import StaffDirectory from '@/Directory/Staff/binding.server';
+import StudentDirectory from '@/Directory/Student/binding.server';
 import ContactInfo from '@/Person/ContactInfo/binding.server';
 import Health from '@/Person/Health/binding.server';
 import Household from '@/Person/Household/binding.server';
@@ -24,5 +26,7 @@ export const map: Partial<Record<string, Binding<any>>> = {
   [ContactInfo.name]: ContactInfo,
   [Household.name]: Household,
 
-  [StudentDirectoryEntry.name]: StudentDirectoryEntry
+  [StudentDirectory.name]: StudentDirectory,
+  [FacultyDirectory.name]: FacultyDirectory,
+  [StaffDirectory.name]: StaffDirectory
 };

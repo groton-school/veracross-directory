@@ -1,5 +1,12 @@
 # Binding a Veracross API endpoint
 
+Creating a new binding to an API Endpoint entails several steps:
+
+1. Define the `binding.server.ts` within the appropriate model hierarchy
+2. Create the supporting boilerplate files (see [_template.boilerplate](../../../../../_template.boilerplate/))
+3. Add the link to the [map.server.ts](../map.server.ts) file
+4. Update the Firestore permissions documents to include this new source in the appropriate views.
+
 ## `path/to/ModelName/binding.server.ts`
 
 Define the binding between the endpoint and the app, with a possible transformation of the endpoint result _before_ `Source` visibility is applied (`transform()` has access to the _original_ API response).
@@ -25,7 +32,11 @@ const binding = {
 export {binding as default}
 ```
 
-## `path/to/ModelName/Actions/read.boilerplate.ts`
+## Actions
+
+Both `read` and `search` are optional boilerplate -- and require matching entries in the `binding.server.ts` file if used.
+
+### `path/to/ModelName/Actions/read.boilerplate.ts`
 
 Expose a `read` action for this endpoint within the app.
 
@@ -42,7 +53,7 @@ export default async function read(subject: Subject, source?: Source | null) {
 }
 ```
 
-## `path/to/ModelName/Actions/search.boilerplate.ts`
+### `path/to/ModelName/Actions/search.boilerplate.ts`
 
 Expose a `search` action for this endpoint within the app.
 
@@ -58,7 +69,9 @@ export default async function search(query: string, source?: Source | null) {
 }
 ```
 
-## `path/to/ModelName/Schema.ts`
+## `path/to/ModelName/Schema.boilerplate.ts`
+
+This boilerplate is an optional convenience, and not always necessary.
 
 Expose the `ModelName` type for this endpoint within the app, as it appears after transformation and `Source` visibility application.
 

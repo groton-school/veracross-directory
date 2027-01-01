@@ -13,6 +13,8 @@ import { Alert } from './Alert';
 
 import './styles.scss';
 
+import { PlaceholderStyle } from '@/lib/Settings';
+
 export default function Alerts() {
   const scale = useScale();
   const [alerts, setAlerts] = useState<Schema | null | undefined>(undefined);
@@ -43,21 +45,27 @@ export default function Alerts() {
     });
   }, [subject]);
 
-  if (alerts === undefined) {
-    return <Spinner style={scale} />;
-  } else if (alerts) {
-    return (
-      <Stack direction="horizontal">
-        <Alert
-          alert={alerts.academic_alert}
-          icon={<JournalText className="academic-alert" style={scale} />}
-        />
-        <Alert
-          alert={alerts.medical_alert}
-          icon={<HeartPulseFill className="medical-alert" style={scale} />}
-        />
-      </Stack>
-    );
-  }
-  return null;
+  if (alerts === null) return null;
+
+  return (
+    <Stack
+      direction="horizontal"
+      {...(alerts === undefined ? { className: PlaceholderStyle } : {})}
+    >
+      {alerts ? (
+        <>
+          <Alert
+            alert={alerts.academic_alert}
+            icon={<JournalText className="academic-alert" style={scale} />}
+          />
+          <Alert
+            alert={alerts.medical_alert}
+            icon={<HeartPulseFill className="medical-alert" style={scale} />}
+          />
+        </>
+      ) : (
+        <div className="placeholder" style={scale} />
+      )}
+    </Stack>
+  );
 }

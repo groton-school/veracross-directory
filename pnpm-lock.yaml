@@ -205,9 +205,6 @@ catalogs:
       specifier: ^6.0.3
       version: 6.0.3
   prod:
-    '@delegated-token/authjs-veracross-impersonation':
-      specifier: ^1.0.2
-      version: 1.0.2
     '@delegated-token/veracross':
       specifier: ^1.1.6
       version: 1.1.6
@@ -347,9 +344,6 @@ importers:
 
   services/tokens:
     dependencies:
-      '@delegated-token/authjs-veracross-impersonation':
-        specifier: catalog:prod
-        version: 1.0.2(@delegated-token/veracross@1.1.6(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(supports-color@10.2.2))(@groton/authjs-veracross-provider@1.1.1(@auth/core@0.41.3)(typescript@6.0.3))(next-auth@5.0.0-beta.32(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react@19.3.1))(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@delegated-token/veracross':
         specifier: catalog:prod
         version: 1.1.6(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(supports-color@10.2.2)
@@ -605,16 +599,6 @@ packages:
 
   '@dabh/diagnostics@2.0.9':
     resolution: {integrity: sha512-R6siwR65Hm+3yfgP7o8DKhNvputQAwfoz9zTc3kyDudnomj2/BcLmD+uGQQPICjuFUp8ounPBU+jmKsocwVVAg==}
-
-  '@delegated-token/authjs-veracross-impersonation@1.0.2':
-    resolution: {integrity: sha512-XNIWnzbdYFhkKHcnzN3i55V35R+vPWMB5bhzPhGLdTSsP1GucHX2DbObk4HI8wh5IVkQHy49AMUQwgzvM2W0YA==}
-    peerDependencies:
-      '@delegated-token/veracross': 1.x
-      '@groton/authjs-veracross-provider': 1.x
-      next: 16.x
-      next-auth: ^5.0.0-beta.32
-      react: 19.x
-      react-dom: 19.x
 
   '@delegated-token/veracross@1.1.6':
     resolution: {integrity: sha512-Alxl60bDFLTAN4cJCFlocgJFcJZq7pv1Su+MOXhnwgLRDTtxH0GZDniBHjkhWtdpoTjqIQOqp+86PpP/Lp2pkw==}
@@ -4437,6 +4421,7 @@ packages:
 
   openapi-typescript@7.13.0:
     resolution: {integrity: sha512-EFP392gcqXS7ntPvbhBzbF8TyBA+baIYEm791Hy5YkjDYKTnk/Tn5OQeKm5BIZvJihpp8Zzr4hzx0Irde1LNGQ==}
+    deprecated: openapi-typescript is in maintenance mode, and will not be getting any new updates or security fixes. please move to an alternative package.
     hasBin: true
     peerDependencies:
       typescript: ^5.x
@@ -6016,15 +6001,6 @@ snapshots:
       '@so-ric/colorspace': 1.1.6
       enabled: 2.0.0
       kuler: 2.0.0
-
-  '@delegated-token/authjs-veracross-impersonation@1.0.2(@delegated-token/veracross@1.1.6(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(supports-color@10.2.2))(@groton/authjs-veracross-provider@1.1.1(@auth/core@0.41.3)(typescript@6.0.3))(next-auth@5.0.0-beta.32(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react@19.3.1))(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@delegated-token/veracross': 1.1.6(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(supports-color@10.2.2)
-      '@groton/authjs-veracross-provider': 1.1.1(@auth/core@0.41.3)(typescript@6.0.3)
-      next: 16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0)
-      next-auth: 5.0.0-beta.32(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@delegated-token/veracross@1.1.6(next@16.5.3(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(supports-color@10.2.2)':
     dependencies:

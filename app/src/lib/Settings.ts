@@ -7,3 +7,6 @@ export const TransparentPixelDataUrl =
 
 /** Number of search results per page */
 export const PageSize = 8;
+
+/** The class name to use for placeholder elements */
+export const PlaceholderStyle = 'placeholder-wave';

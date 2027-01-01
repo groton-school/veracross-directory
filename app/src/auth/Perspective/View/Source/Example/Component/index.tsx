@@ -22,7 +22,7 @@ export default function Example({
       <Card.Header>
         <Scale size={3}>
           <div className="d-flex justify-content-center">
-            {component || <RawJSON value={null} />}
+            {component ?? null}
           </div>
         </Scale>
       </Card.Header>

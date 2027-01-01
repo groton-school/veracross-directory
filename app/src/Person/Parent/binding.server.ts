@@ -2,7 +2,6 @@ import 'server-only';
 
 import Binding from '@/auth/Perspective/View/Source/Binding/Schema';
 import { Veracross } from '@delegated-token/veracross';
-import { formatNames, FormattedNames } from '../Schema/FormattedNames';
 
 const binding = {
   label: 'Parent Personal Information',
@@ -11,11 +10,7 @@ const binding = {
     Veracross.Data.Parents.read({
       id,
       header: { 'X-API-Value-Lists': 'include' }
-    }),
-  transform: (data) => (!!data ? formatNames(data) : null)
-} satisfies Binding<
-  Veracross.Data.Parents.ReadParentExpanded,
-  Veracross.Data.Parents.ReadParentExpanded & FormattedNames
->;
+    })
+} satisfies Binding<Veracross.Data.Parents.ReadParentExpanded>;
 
 export { binding as default };

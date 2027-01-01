@@ -1,6 +1,6 @@
 import 'server-only';
 
-import * as Session from '@/auth/Session/Actions/user.server';
+import * as Session from '@/auth/Session/Actions/user';
 import { cache } from 'react';
 import { read } from './read.server';
 
