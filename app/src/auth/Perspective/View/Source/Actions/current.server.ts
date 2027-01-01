@@ -10,10 +10,10 @@ async function _current(
   subject: Subject
 ): Promise<Source | null> {
   const view = await View.current(subject);
-  if (view) {
-    return view.sources[name];
-  }
-  return null;
+
+  if (!view) return null;
+
+  return view.sources[name];
 }
 
 export const current = cache(_current);
