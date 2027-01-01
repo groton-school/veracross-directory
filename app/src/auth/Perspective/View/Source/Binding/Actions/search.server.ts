@@ -20,6 +20,7 @@ export async function search<B extends Binding<any, any>>(
           return (
             results
               // TODO improve typing
+              // Issue URL: https://github.com/groton-school/veracross-directory/issues/26
               .map((elt: any) => source && apply(source, transform(elt)))
               .filter((elt: any) => !!elt) as BoundData<B>[]
           );
