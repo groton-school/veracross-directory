@@ -9,7 +9,9 @@ const binding = {
   label: 'Name Pronunciation',
   name: Veracross.Data.PersonReferenceNumber.LIST_SCOPE + '#3102',
   read: (person_id) =>
-    Veracross.Data.PersonReferenceNumber.list({ query: { person_id } }),
+    Veracross.Data.PersonReferenceNumber.list({
+      query: { person_id, type: 3102 }
+    }),
   transform: (data) => {
     const [first] = descendingOrder(data || []).by('notes', (note) =>
       typeof note === 'string' ? new Date(note.replace('Created ', '')) : note

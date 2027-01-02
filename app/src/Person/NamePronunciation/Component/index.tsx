@@ -3,7 +3,7 @@
 import { useSubject } from '@/auth/Perspective/View/Subject/Context';
 import { useScale } from '@/Format/Scale';
 import { PlaceholderStyle, TransparentPixelDataUrl } from '@/lib/Settings';
-import { useName } from '@/Person/Name/Context';
+import { useName } from '@/Name/Context';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import Button from 'react-bootstrap/Button';
@@ -26,7 +26,7 @@ export default function NamePronunciation({ data }: Props) {
     read(subject).then(setNamePronunciation);
   }, [subject]);
 
-  if (namePronunciation === null) return null;
+  if (namePronunciation?.value?.value === null) return null;
 
   const play = () => {
     const audio = new Audio(namePronunciation?.value?.value);
@@ -36,17 +36,16 @@ export default function NamePronunciation({ data }: Props) {
   return (
     <Button
       variant="link"
-      {...(namePronunciation ? { disabled: true } : {})}
-      onClick={play}
-      className={`p-0 name-pronunciation${namePronunciation === undefined ? ` ${PlaceholderStyle}` : ''}`}
+      {...(namePronunciation ? { onClick: play } : { disabled: true })}
+      className={`p-0 name-pronunciation${namePronunciation ? '' : ` ${PlaceholderStyle}`}`}
     >
       <Image
         src={namePronunciation ? icon : TransparentPixelDataUrl}
         {...(namePronunciation
-          ? { className: 'placeholder', alt: '' }
-          : {
+          ? {
               alt: `Click to hear ${(name && name.informal_name) || 'name'} pronounced`
-            })}
+            }
+          : { className: 'placeholder', alt: '' })}
 
         style={{
           objectFit: 'cover',

@@ -1,17 +1,25 @@
+import Scale from '@/Format/Scale';
+import { useName } from '@/Name/Context';
 import Pronouns from '@/Person/Health/Component/Pronouns';
 import NamePronunciation from '@/Person/NamePronunciation/Component';
+import Button from 'react-bootstrap/Button';
 import Stack from 'react-bootstrap/Stack';
 
 import './styles.scss';
 
-import { useName } from '@/Person/Name/Context';
-import Scale from '../Scale';
+type Props = { action?: () => void };
 
-export function Name() {
+export function Name({ action }: Props) {
   const name = useName();
   return (
     <Stack direction="horizontal" gap={2}>
-      <span className="name">{name?.formal_name}</span>
+      {action ? (
+        <Button onClick={action} className="name p-0" variant="link">
+          {name?.formal_name}
+        </Button>
+      ) : (
+        name?.formal_name
+      )}
       <Pronouns />
       <Scale size={1.5}>
         <NamePronunciation />

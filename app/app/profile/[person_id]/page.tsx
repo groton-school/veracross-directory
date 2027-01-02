@@ -1,15 +1,17 @@
 import { user } from '@/auth/Session/Actions/user';
 import Person from '@/Person/Component';
 import Skeleton from '@/Person/Component/Skeleton';
-import { unauthorized } from 'next/navigation';
+import { notFound, unauthorized } from 'next/navigation';
 import { Suspense } from 'react';
 
 type Props = PageProps<'/profile/[person_id]'>;
 
 export default function Profile(props: Props) {
-  <Suspense fallback={<Skeleton />}>
-    <Loader {...props} />
-  </Suspense>;
+  return (
+    <Suspense fallback={<Skeleton />}>
+      <Loader {...props} />
+    </Suspense>
+  );
 }
 
 async function Loader({ params }: Props) {
@@ -19,8 +21,11 @@ async function Loader({ params }: Props) {
 
     if (!_user?.id) unauthorized();
 
-    person_id = _user.id;
+    person_id = _user.sub;
   }
   const id = parseInt(person_id);
+
+  if (Number.isNaN(id)) notFound();
+
   return <Person id={id} />;
 }

@@ -1,7 +1,8 @@
+import { HumanReadableText } from '@/Format/HumanReadableText';
 import { ascendingOrder } from '@battis/typescript-tricks';
 import Accordion from 'react-bootstrap/Accordion';
 import Card from 'react-bootstrap/Card';
-import { HumanReadableText } from '../../../Format/HumanReadableText';
+import ViewProvider from './Context';
 import type Schema from './Schema';
 import Source from './Source/Component';
 
@@ -18,13 +19,15 @@ export default function View({ view }: Props) {
             humanReadable={`${view.viewer} viewing ${view.subject}`}
           />
         </Card.Title>
-        <Accordion defaultActiveKey={first}>
-          {ascendingOrder(Object.values(view.sources))
-            .by('label')
-            .map((source) => (
-              <Source viewId={view.id} key={source.name} source={source} />
-            ))}
-        </Accordion>
+        <ViewProvider view={view}>
+          <Accordion defaultActiveKey={first}>
+            {ascendingOrder(Object.values(view.sources))
+              .by('label')
+              .map((source) => (
+                <Source key={source.name} source={source} />
+              ))}
+          </Accordion>
+        </ViewProvider>
       </Card.Body>
     </Card>
   );

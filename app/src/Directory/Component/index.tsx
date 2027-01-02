@@ -27,7 +27,7 @@ type Props<T extends Entry> = {
   query?: string;
   search: (query: string) => Promise<T[]>;
   identify: (entry: T) => number | undefined | null;
-  Component: ComponentType<{ data: T }>;
+  Component: ComponentType<{ data: T; showProfile?: () => void }>;
 };
 
 export default function Directory<T extends Entry>({
@@ -77,7 +77,10 @@ export default function Directory<T extends Entry>({
     setShowModal(true);
   };
 
-  const hideProfile = () => setShowModal(false);
+  const hideProfile = () => {
+    setShowModal(false);
+    setModalId(null);
+  };
 
   return (
     <>
@@ -106,8 +109,11 @@ export default function Directory<T extends Entry>({
                   const id = identify(entry);
                   if (!id) return null;
                   return (
-                    <tr key={id} onClick={() => showProfile(id)}>
-                      <Component data={entry} />
+                    <tr key={id}>
+                      <Component
+                        data={entry}
+                        showProfile={() => showProfile(id)}
+                      />
                     </tr>
                   );
                 })}
@@ -142,7 +148,7 @@ export default function Directory<T extends Entry>({
           </Card.Footer>
         ) : null}
       </Card>
-      <Modal show={show} onHide={hideProfile}>
+      <Modal show={show} onHide={hideProfile} centered size="lg">
         <Modal.Header closeButton />
         <Modal.Body>
           {id && (

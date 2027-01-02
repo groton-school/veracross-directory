@@ -6,7 +6,7 @@ import Component from './Entry';
 
 type Props = { query?: string };
 
-export default function Staff({ query }: Props) {
+export default function FacultyDirectory({ query }: Props) {
   return (
     <Directory
       name="Faculty"

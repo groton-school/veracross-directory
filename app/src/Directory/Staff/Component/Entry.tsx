@@ -8,7 +8,7 @@ import Schema from '../Schema.boilerplate';
 
 type Props = { data: Schema };
 
-export default function Student({ data }: Props) {
+export default function StaffEntry({ data }: Props) {
   if (!data.person_id) return null;
   return (
     <Component
@@ -16,19 +16,15 @@ export default function Student({ data }: Props) {
       role={['Faculty']}
       entry={data}
       contactInfo={[
-        data.email?.value && (
-          <Label label={data.email.label}>
-            <Email email={data.email.value} />
-          </Label>
-        ),
-        data.phone_business?.value && (
-          <Label label={data.phone_business.label}>
-            <Phone phone={data.phone_business.value} />
-          </Label>
-        ),
-        data.room?.value && (
-          <Label label={data.room.label}>{data.room.value}</Label>
-        )
+        <Label visible={data.email} label={data.email?.label}>
+          <Email email={data.email?.value} />
+        </Label>,
+        <Label visible={data.phone_business} label={data.phone_business?.label}>
+          <Phone phone={data.phone_business?.value} />
+        </Label>,
+        <Label visible={data.room} label={data.room?.label}>
+          {data.room?.value}
+        </Label>
       ]}
       personalInfo={[
         data.job_title?.value && <div>{data.job_title.value}</div>,

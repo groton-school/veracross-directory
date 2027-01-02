@@ -29,9 +29,9 @@ export default function Pronouns({ data }: Props) {
 
   return (
     <span
-      className={`pronouns${pronouns === undefined ? ` ${PlaceholderStyle} col-xs-1` : ''}`}
+      className={`pronouns${pronouns ? '' : ` ${PlaceholderStyle} col-xs-1`}`}
     >
-      {pronouns ?? null}
+      {pronouns || ' '}
     </span>
   );
 }

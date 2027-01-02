@@ -45,10 +45,7 @@ export function create(data: Person, options: Options = {}): Name {
   };
 
   function parse(key: Format) {
-    let format = options[key];
-    if (!format) {
-      format = template[key];
-    }
+    const format = options[key] || template[key];
     for (
       let i = format.indexOf(UseTemplate);
       i >= 0;
@@ -56,7 +53,7 @@ export function create(data: Person, options: Options = {}): Name {
     ) {
       format.splice(i, 1, ...template[key]);
     }
-    name[key] = format
+    return format
       .map((token) =>
         !!token && token in name ? name[token as keyof typeof name] : token
       )
@@ -64,6 +61,10 @@ export function create(data: Person, options: Options = {}): Name {
       .join(' ')
       .trim();
   }
+
+  (Object.keys(template) as Format[]).forEach(
+    (key) => (name[key] = parse(key))
+  );
 
   return name;
 }

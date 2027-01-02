@@ -1,5 +1,5 @@
 import Skeleton from '@/Directory/Component/Skeleton';
-import Student from '@/Directory/Student/Component';
+import StudentDirectory from '@/Directory/Student/Component';
 import { Suspense } from 'react';
 
 type Props = PageProps<'/search/student'>;
@@ -14,5 +14,7 @@ export default async function StudentDirectorySearch(props: Props) {
 
 async function Loader({ searchParams }: Props) {
   const { query } = await searchParams;
-  return <Student query={Array.isArray(query) ? query.shift() : query} />;
+  return (
+    <StudentDirectory query={Array.isArray(query) ? query.shift() : query} />
+  );
 }

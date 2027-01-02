@@ -3,7 +3,7 @@
 import { useSubject } from '@/auth/Perspective/View/Subject/Context';
 import { useScale } from '@/Format/Scale';
 import { PlaceholderStyle, TransparentPixelDataUrl } from '@/lib/Settings';
-import { useName } from '@/Person//Name/Context';
+import { useName } from '@/Name/Context';
 import { useEffect, useState } from 'react';
 import Image from 'react-bootstrap/Image';
 import read from './Actions/read.boilerplate';
@@ -26,17 +26,17 @@ export default function Photo({ data }: Props) {
 
   return (
     <div
-      className={`ratio ratio-1x1${photo === undefined ? ` ${PlaceholderStyle}` : ''}`}
+      className={`ratio ratio-1x1${photo ? '' : ` ${PlaceholderStyle}`}`}
       style={scale}
     >
       <Image
         src={photo?.download_url.value ?? TransparentPixelDataUrl}
         roundedCircle
-        {...(photo === undefined
-          ? { className: 'placeholder' }
-          : {
+        {...(photo
+          ? {
               alt: `Photograph of ${(name && name.informal_name) || 'a person'}`
-            })}
+            }
+          : { className: 'placeholder' })}
         style={{
           objectFit: 'cover',
           objectPosition: 'top center'

@@ -1,8 +1,9 @@
 'use client';
 
 import SubjectProvider from '@/auth/Perspective/View/Subject/Context';
-import { Name } from '@/Format/Name';
 import Scale from '@/Format/Scale';
+import { Name } from '@/Name/Component';
+import NameProvider from '@/Name/Context';
 import { notFound } from 'next/navigation';
 import { PropsWithChildren, useEffect, useState } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
@@ -10,7 +11,6 @@ import Stack from 'react-bootstrap/Stack';
 import { read } from '../Actions/read';
 import ContactInfo from '../ContactInfo/Component';
 import Household from '../Household/Component';
-import NameProvider from '../Name/Context';
 import Photo from '../Photo/Component';
 import type Schema from '../Schema';
 import Alerts from '../Student/Alerts/Component';

@@ -15,7 +15,7 @@ export function apply<S extends Source, T extends JSONObject>(
     : (Object.fromEntries(
         Object.entries(obj).map(([name, value]) =>
           source.properties[name]?.visible
-            ? [name, { value, label: source.properties[name]?.label || name }]
+            ? [name, { value, label: source.properties[name]?.label }]
             : [name, null]
         )
       ) as WithSourceApplied<S, T>);

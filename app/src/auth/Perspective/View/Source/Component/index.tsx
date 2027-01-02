@@ -1,5 +1,7 @@
 'use client';
 
+import { useView } from '@/auth/Perspective/View/Context';
+import SubjectProvider from '@/auth/Perspective/View/Subject/Context';
 import { Subject } from '@/auth/Perspective/View/Subject/Schema.server';
 import { HumanReadableText } from '@/Format/HumanReadableText';
 import { read } from '@/Person/Actions/read';
@@ -13,7 +15,6 @@ import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import Form from 'react-bootstrap/Form';
 import Row from 'react-bootstrap/Row';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import SubjectProvider from '../../Subject/Context';
 import { useBinding } from '../Binding/Context';
 import Example from '../Example/Component';
 import { useExample } from '../Example/Hooks/Example';
@@ -22,33 +23,35 @@ import { useDefaultProperties } from '../Property/Hooks/DefaultProperties';
 import type Schema from '../Schema';
 import { useAutoSave } from './Hooks/AutoSave';
 
-type Props = { viewId: string; source: Schema };
+type Props = { source: Schema };
 
-export default function Source({ viewId, source }: Props) {
-  const [subject, setSubject] = useState<Subject | null>(null);
-  const { activeEventKey } = useContext(AccordionContext);
-  const expanded = isExpanded(activeEventKey, source);
-  const form = useForm<Schema>({ defaultValues: source });
-  const { register, control } = form;
-  const exampleId = useWatch({ control, name: 'exampleId' });
-
+export default function Source({ source }: Props) {
   const {
     map: { [source.name]: { label } = {} }
   } = useBinding();
+  const { view } = useView();
+  const [subject, setSubject] = useState<Subject | null>(null);
+
+  const { activeEventKey } = useContext(AccordionContext);
+  const expanded = isExpanded(activeEventKey, source);
+
+  const form = useForm<Schema>({ defaultValues: source });
+  const { register, control, getValues } = form;
+  const exampleId = useWatch({ control, name: 'exampleId' });
 
   useAutoSave({
-    viewId,
+    viewId: view.id,
     sourceName: source.name,
     form
   });
 
-  const { example } = useExample({ expanded, form });
+  const { example } = useExample({ expanded, form, role: view.subject });
   useDefaultProperties({ example, form });
 
   useEffect(() => {
     if (!exampleId || !expanded) return;
-    read(exampleId).then(setSubject);
-  }, [exampleId, expanded]);
+    read(exampleId, getValues()).then(setSubject);
+  }, [exampleId, expanded, getValues]);
 
   return (
     <FormProvider {...form}>

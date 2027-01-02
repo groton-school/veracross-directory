@@ -1,6 +1,6 @@
 'use client';
 
-import { useName } from '@/Person/Name/Context';
+import { useName } from '@/Name/Context';
 
 interface Props {
   email?: string | null;

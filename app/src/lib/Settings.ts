@@ -9,4 +9,4 @@ export const TransparentPixelDataUrl =
 export const PageSize = 8;
 
 /** The class name to use for placeholder elements */
-export const PlaceholderStyle = 'placeholder-wave';
+export const PlaceholderStyle = 'placeholder-pulse';

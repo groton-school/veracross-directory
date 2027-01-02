@@ -8,18 +8,16 @@ import * as View from '../View/Actions/list';
 import { add } from './add.server';
 
 async function _read(user: User) {
-  if (user.roles) {
-    const perspective: Perspective = {
-      viewers: user.roles.filter(isRole),
-      subjects: {}
-    };
-    (
-      await Promise.all(perspective.viewers.map((role) => View.list(role)))
-    ).forEach((views) => views.forEach((view) => add(perspective, view)));
-    return perspective;
-  }
+  if (!user.roles) return null;
 
-  return null;
+  const perspective: Perspective = {
+    viewers: user.roles.filter(isRole),
+    subjects: {}
+  };
+  (
+    await Promise.all(perspective.viewers.map((role) => View.list(role)))
+  ).forEach((views) => views.forEach((view) => add(perspective, view)));
+  return perspective;
 }
 
 export const read = cache(_read);
